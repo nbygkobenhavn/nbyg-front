@@ -188,7 +188,9 @@ export const getBlogPortableTextComponents = (
           exit="exit"
           viewport={{ once: true, amount: 0.1 }}
           variants={fadeInAnimation({ scale: 0.95, y: 20, delay: 0.2 })}
-          className="m-0 my-4 w-full min-w-0 max-w-none overflow-hidden rounded-[12px]"
+          className={`m-0 my-8 min-w-0 overflow-hidden rounded-[12px] ${
+            h > w ? "mx-auto w-full max-w-[480px]" : "w-full max-w-[860px]"
+          }`}
         >
           <SanityImage
             src={imageUrl}
@@ -196,7 +198,9 @@ export const getBlogPortableTextComponents = (
             width={w}
             height={h}
             sizes={BLOG_CONTENT_IMAGE_SIZES}
-            className="block h-auto w-full max-w-full max-h-[80dvh] object-contain"
+            className={`block w-full object-cover ${
+              h > w ? "aspect-[4/5]" : "aspect-[16/10]"
+            }`}
           />
         </motion.figure>
       );
