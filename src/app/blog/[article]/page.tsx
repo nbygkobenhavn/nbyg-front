@@ -77,6 +77,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       {currentArticle._createdAt && (
         <ArticleSchema
           headline={heroTitle}
+          description={currentArticle.heroDescription || undefined}
           url={getCanonicalUrl(`/blog/${slug}`)}
           datePublished={currentArticle._createdAt}
           dateModified={currentArticle._updatedAt}

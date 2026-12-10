@@ -11,6 +11,8 @@ import { getPageMetadata } from "@/utils/getPageMetadata";
 import { CONTACTS_PAGE_QUERY } from "@/lib/queries";
 import { SchemaJson } from "@/components/shared/SchemaJson";
 import { getPageSchemaJson } from "@/utils/getPageSchemaJson";
+import PageTypeSchema from "@/components/shared/PageTypeSchema";
+import { getCanonicalUrl } from "@/utils/getCanonicalUrl";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
@@ -33,6 +35,11 @@ export default async function KontaktOsPage() {
     return (
         <>
             <SchemaJson schemaJson={schemaJson} />
+            <PageTypeSchema
+              type="ContactPage"
+              url={getCanonicalUrl("/kontakt-os")}
+              name="Kontakt Nbyg København"
+            />
             <Hero />
             <Breadcrumbs crumbs={crumbs} />
             <Container className="relative">

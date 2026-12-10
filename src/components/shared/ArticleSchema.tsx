@@ -3,6 +3,7 @@ import { ORGANIZATION_ID } from "@/utils/schema/constants";
 
 interface ArticleSchemaProps {
   headline: string;
+  description?: string;
   url: string;
   datePublished: string;
   dateModified?: string;
@@ -10,11 +11,12 @@ interface ArticleSchemaProps {
 }
 
 /**
- * Article для статей блогу. author/publisher — посилання на єдину сутність
+ * BlogPosting для статей блогу. author/publisher — посилання на єдину сутність
  * #organization (назва, логотип і контакти беруться звідти).
  */
 export default function ArticleSchema({
   headline,
+  description,
   url,
   datePublished,
   dateModified,
@@ -22,8 +24,9 @@ export default function ArticleSchema({
 }: ArticleSchemaProps) {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline,
+    ...(description && { description }),
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     inLanguage: "da-DK",

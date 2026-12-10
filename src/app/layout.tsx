@@ -11,7 +11,7 @@ import { ALL_DYNAMIC_PAGES_QUERY } from "@/lib/queries";
 import { DynamicPage } from "@/types/dynamicPage";
 import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
-import OrganizationRatingSchema from "@/components/shared/OrganizationRatingSchema";
+import OrganizationSchema from "@/components/shared/OrganizationSchema";
 
 const geistSans = Montserrat({
   variable: "--font-montserrat",
@@ -58,7 +58,7 @@ export default async function RootLayout({
           strategy="afterInteractive"
           src="https://cdn-cookieyes.com/client_data/17e4795a8aff15e288f360abc85aef25/script.js"
         />
-        <OrganizationRatingSchema />
+        <OrganizationSchema services={dynamicPagesList} />
         {/* Без JS анімовані блоки лишались з opacity:0 — показуємо їх одразу */}
         <noscript
           dangerouslySetInnerHTML={{

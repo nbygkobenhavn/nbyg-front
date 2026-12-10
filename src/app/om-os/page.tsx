@@ -8,6 +8,8 @@ import { getPageMetadata } from "@/utils/getPageMetadata";
 import { ABOUT_PAGE_QUERY } from "@/lib/queries";
 import { SchemaJson } from "@/components/shared/SchemaJson";
 import { getPageSchemaJson } from "@/utils/getPageSchemaJson";
+import PageTypeSchema from "@/components/shared/PageTypeSchema";
+import { getCanonicalUrl } from "@/utils/getCanonicalUrl";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
@@ -30,6 +32,11 @@ export default async function OmOsPage() {
   return (
     <>
       <SchemaJson schemaJson={schemaJson} />
+      <PageTypeSchema
+        type="AboutPage"
+        url={getCanonicalUrl("/om-os")}
+        name="Om Nbyg København"
+      />
       <Hero />
       <Breadcrumbs crumbs={crumbs} />
       <HistorySection />
