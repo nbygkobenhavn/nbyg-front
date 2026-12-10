@@ -23,7 +23,7 @@ export default function FaqSectionImages({ uniqueKey }: FaqSectionImagesProps) {
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className="lg:rotate-[-131.83deg]"
         />
         <div className="hidden lg:block absolute -top-20 left-4 w-[416px] h-[309px] bg-black supports-backdrop-filter:blur-[48px] will-change-transform" />
@@ -42,7 +42,7 @@ export default function FaqSectionImages({ uniqueKey }: FaqSectionImagesProps) {
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className="w-[556px] h-auto"
         />
         <div className="absolute -top-20 right-[-430px] w-[684px] h-[611px] bg-black supports-backdrop-filter:blur-[95px] will-change-transform" />

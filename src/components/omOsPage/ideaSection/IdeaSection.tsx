@@ -30,7 +30,7 @@ export default function IdeaSection() {
             >
               <Image
                 src="/images/omOsPage/idea/idea.webp"
-                alt="history section image"
+                alt="Nbygs tilgang til byggeri og renovering"
                 fill
                 sizes="(max-width: 786px) 100vw, 50vw"
                 className="object-cover"
@@ -71,7 +71,7 @@ export default function IdeaSection() {
           >
             <Image
               src="/images/omOsPage/idea/idea.webp"
-              alt="history section image"
+              alt="Nbygs tilgang til byggeri og renovering"
               fill
               sizes="(max-width: 786px) 100vw, 50vw"
               className="object-cover"

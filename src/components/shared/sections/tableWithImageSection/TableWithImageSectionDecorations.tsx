@@ -29,7 +29,7 @@ export default function TableWithImageSectionDecorations({
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className={`w-[337px] xl:w-[645px] h-auto ${tablePosition === "right" ? "lg:-rotate-63" : "xl:-rotate-93"}`}
         />
       </motion.div>

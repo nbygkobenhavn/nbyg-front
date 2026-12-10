@@ -22,7 +22,7 @@ export default function AboutUs() {
                 >
                     <Image
                         src="/images/decorations/ellipsis.svg"
-                        alt="ellipsis"
+                        alt=""
                         width={373}
                         height={261}
                     />

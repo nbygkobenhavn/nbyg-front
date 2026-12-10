@@ -15,7 +15,7 @@ export default function ReviewsDecorations() {
             >
                 <Image
                     src="/images/decorations/ellipsis.svg"
-                    alt="ellipsis"
+                    alt=""
                     width="300"
                     height="228"
                     className="w-[300px] h-auto"
@@ -31,7 +31,7 @@ export default function ReviewsDecorations() {
             >
                 <Image
                     src="/images/decorations/ellipsis.svg"
-                    alt="ellipsis"
+                    alt=""
                     width="300"
                     height="228"
                     className="w-[300px] h-auto"

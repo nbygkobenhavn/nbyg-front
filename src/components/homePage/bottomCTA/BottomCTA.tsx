@@ -19,7 +19,7 @@ export default function BottomCTA() {
             >
                 <Image
                     src="/images/homePage/bottomCTA/bgImage.webp"
-                    alt="Bottom CTA Background"
+                    alt="Byggeprojekt udført af Nbyg i København"
                     fill
                     className="object-cover scale-220 translate-y-[-25px] translate-x-[-10px] md:scale-100 md:translate-y-0 md:translate-x-0 md:object-[center_38%]"
                 />

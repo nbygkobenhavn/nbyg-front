@@ -17,7 +17,7 @@ export default function Hero() {
       <Image
         src="/images/blogPage/hero/hero.webp"
         fill
-        alt="blog hero image"
+        alt="Nbyg blog – guides om tag, terrasse og renovering"
         sizes="100vw"
         className="object-cover -z-20"
         priority

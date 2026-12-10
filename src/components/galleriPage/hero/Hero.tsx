@@ -17,7 +17,7 @@ export default function Hero() {
       <Image
         src="/images/galleriPage/hero/hero.webp"
         fill
-        alt="gallery image"
+        alt="Galleri med projekter fra Nbyg"
         sizes="100vw"
         className="object-cover -z-20"
         priority

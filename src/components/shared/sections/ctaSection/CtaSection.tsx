@@ -35,7 +35,7 @@ const CtaSection = (_props: CtaSectionProps) => {
             src="/images/decorations/ellipsis.svg"
             width="337"
             height="421"
-            alt="ellipsis"
+            alt=""
           />
         </motion.div>
         <div className="relative w-full">

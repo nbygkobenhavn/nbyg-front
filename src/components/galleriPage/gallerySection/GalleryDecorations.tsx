@@ -24,7 +24,7 @@ export default function GalleryDecorations({
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className="w-[317px] lg:w-[584px] h-auto rotate-40 lg:rotate-25"
         />
       </motion.div>
@@ -41,7 +41,7 @@ export default function GalleryDecorations({
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className="w-[317px] lg:w-[634px] h-auto rotate-35"
         />
       </motion.div>

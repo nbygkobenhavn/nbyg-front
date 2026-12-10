@@ -18,7 +18,7 @@ export default function HistorySectionDecorations() {
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className={`relative -z-20 w-[337px] lg:w-[634px] h-auto lg:-rotate-130`}
         />
         <div

@@ -25,7 +25,7 @@ export default function BeforeAFterSectionDecorations({
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className={`w-[360px] h-auto -rotate-10 lg:rotate-55`}
         />
       </motion.div>

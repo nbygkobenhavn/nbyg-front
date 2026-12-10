@@ -43,7 +43,7 @@ export default function ReviewsCard({ review }: ReviewsCardProps) {
                                         >
                                             <Image
                                                 src="/images/homePage/reviews/reviewStar.svg"
-                                                alt="Star"
+                                                alt="Stjerne"
                                                 width={20}
                                                 height={20}
                                             />
