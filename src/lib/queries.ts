@@ -1,21 +1,3 @@
-
-/** Посилання в тексті (annotation textLink): URL рахується з вибраної сторінки */
-const TEXT_LINK_URL = `select(
-  reference->_type == "blogPost" => "/blog/" + reference->slug.current,
-  reference->_type == "page" && defined(reference->parent->slug.current) => "/byggeydelser/" + reference->parent->slug.current + "/" + reference->slug.current,
-  reference->_type == "page" => "/byggeydelser/" + reference->slug.current,
-  reference->_type == "projectPage" && defined(reference->parent->slug.current) => "/projects/" + reference->parent->slug.current + "/" + reference->slug.current,
-  reference->_type == "projectPage" => "/projects/" + reference->slug.current,
-  href
-)`;
-
-const RICH_TEXT = `[]{
-  ...,
-  markDefs[]{
-    ...,
-    _type == "textLink" => { _key, _type, blank, "href": ${TEXT_LINK_URL} }
-  }
-}`;
 // Спільна проєкція секцій сторінки — використовується для сторінок послуг (page)
 // та сторінок проєктів (projectPage), оскільки набір секцій ідентичний.
 const PAGE_SECTIONS_PROJECTION = `sections[]{
@@ -98,8 +80,8 @@ const PAGE_SECTIONS_PROJECTION = `sections[]{
       title,
       titlePosition,
       subtitle,
-      "description1": description1${RICH_TEXT},
-      "description2": description2${RICH_TEXT},
+      description1,
+      description2,
       slides[]{
         "image": image{
           ...,
@@ -118,7 +100,7 @@ const PAGE_SECTIONS_PROJECTION = `sections[]{
         ...,
         "alt": alt
       },
-      "description": description${RICH_TEXT},
+      description,
       buttonStyle,
       buttonText,
       "buttonSlug": select(
@@ -159,9 +141,9 @@ const PAGE_SECTIONS_PROJECTION = `sections[]{
     _type == "roofTypesSection" => {
       "type": _type,
       title,
-      "description": description${RICH_TEXT},
-      "description2": description2${RICH_TEXT},
-      "description3": description3${RICH_TEXT},
+      description,
+      description2,
+      description3,
       subtitle,
       "image": image{
         ...,
@@ -499,8 +481,7 @@ export const BLOG_POST_BY_SLUG_QUERY = `*[
         _type,
         href,
         blank
-      },
-      _type == "textLink" => { _key, _type, blank, "href": ${TEXT_LINK_URL} }
+      }
     }
   },
   faq{
