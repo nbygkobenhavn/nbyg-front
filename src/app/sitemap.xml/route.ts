@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "next-sanity";
+import { OFF_GEO_SERVICE_SLUGS } from "@/utils/blogSilo";
 
 const client = createClient({
   projectId: "fz2ftte6",
@@ -31,7 +32,7 @@ type SanitySitemapData = {
 };
 
 const GET_DYNAMIC_PAGES_SLUGS = `{
-  "pages": *[_type == "page" && !defined(parent._ref)]{
+  "pages": *[_type == "page" && !defined(parent._ref) && !(slug.current in $offGeoServiceSlugs)]{
     "slug": slug.current,
     _updatedAt,
     "children": *[
@@ -83,7 +84,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "";
 
 async function getDynamicPages(): Promise<SitemapUrl[]> {
   const res = await fetchSanityDataServer<SanitySitemapData>(
-    GET_DYNAMIC_PAGES_SLUGS
+    GET_DYNAMIC_PAGES_SLUGS,
+    { offGeoServiceSlugs: OFF_GEO_SERVICE_SLUGS }
   );
 
   const pages = res?.pages || [];
