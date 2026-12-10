@@ -25,7 +25,7 @@ export default function Footer({ dynamicPagesList }: FooterProps) {
                         className="col-span-2 lg:col-span-1 flex flex-col items-start gap-7"
                     >
                         <p className="font-find-sans-pro text-[14px] lg:text-[16px] leading-[120%] uppercase">
-                            Nbyg Bornholm A<span className="lowercase">p</span>S
+                            Nbyg København
                         </p>
                         <FooterContacts />
                         <SocialsGroup className="-ml-1.5" />

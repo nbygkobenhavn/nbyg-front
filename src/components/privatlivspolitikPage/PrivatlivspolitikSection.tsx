@@ -12,7 +12,7 @@ const counter =
 const SECTIONS: { title: string; text: React.ReactNode }[] = [
     {
         title: "Dataansvarlig",
-        text: "Nbyg Bornholm ApS er dataansvarlig for behandlingen af de personoplysninger, som vi modtager om dig via denne hjemmeside, telefon og e-mail. Vores kontaktoplysninger finder du nederst på siden.",
+        text: "Nbyg København (CVR 38879723) er dataansvarlig for behandlingen af de personoplysninger, som vi modtager om dig via denne hjemmeside, telefon og e-mail. Vores kontaktoplysninger finder du nederst på siden.",
     },
     {
         title: "Hvilke oplysninger vi indsamler",

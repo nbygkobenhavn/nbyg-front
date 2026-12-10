@@ -1,4 +1,4 @@
-import { WEB_BOND_URL } from "@/constants/constants";
+import { BORNHOLM_SITE_URL, WEB_BOND_URL } from "@/constants/constants";
 import Link from "next/link";
 import Image from "next/image";
 import * as motion from "motion/react-client";
@@ -23,7 +23,7 @@ export default function Rights() {
         >
             <div className="flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
                 <p className="text-[12px] leading-[150%] text-white/50">
-                    © {currentYear} Nbyg Bornholm ApS
+                    © {currentYear} Nbyg København
                 </p>
                 <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
                     {LEGAL_LINKS.map((link) => (
@@ -36,6 +36,16 @@ export default function Rights() {
                             </Link>
                         </li>
                     ))}
+                    <li>
+                        <a
+                            href={BORNHOLM_SITE_URL}
+                            target="_blank"
+                            rel="noopener"
+                            className="text-[12px] leading-[150%] text-white/70 transition-colors duration-300 hover:text-beige"
+                        >
+                            Nbyg på Bornholm
+                        </a>
+                    </li>
                 </ul>
             </div>
 

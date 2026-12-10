@@ -1,4 +1,4 @@
-import { ADDRESS, CONTACT_PHONE, CVR, EMAIL } from "@/constants/constants";
+import { CONTACT_PHONE, CVR, EMAIL, SERVICE_AREA } from "@/constants/constants";
 import { contactsPhoneRegex } from "@/regex/regex";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import * as motion from "motion/react-client";
@@ -23,7 +23,7 @@ export default function CookieAddress({
                 viewport={{ once: true, amount: 0.1 }}
                 variants={fadeInAnimation({ scale: 0.95, y: 10, delay: delay })}
             >
-                Nbyg Bornholm ApS
+                Nbyg København
             </motion.p>
             <motion.p
                 initial="hidden"
@@ -36,7 +36,7 @@ export default function CookieAddress({
                     delay: delay + staggerDelay,
                 })}
             >
-                Adresse: {ADDRESS}, Danmark
+                Område: {SERVICE_AREA}
             </motion.p>
             <motion.a
                 initial="hidden"

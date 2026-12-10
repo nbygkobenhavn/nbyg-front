@@ -1,7 +1,10 @@
 export const CONTACT_PHONE = "+4591842857";
 
-export const ADDRESS = "Bolbyvej 2, 3782 Klemensker";
-export const ADDRESS_URL = "https://maps.app.goo.gl/BQGSs5g1HwGRXD6GA";
+/** Serviceområde i stedet for gadeadresse (virksomheden kører ud til kunderne). */
+export const SERVICE_AREA = "København og omegn";
+
+/** Søstervirksomheden på Bornholm (eneste link dertil, i footeren). */
+export const BORNHOLM_SITE_URL = "https://n-byg.dk/";
 
 export const EMAIL = "nbygkobenhavn.kunder@gmail.com";
 
