@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { HERO_GALLERY_IMAGES } from "./heroImages";
 
 const HeroGallerySlider = dynamic(() => import("./HeroGallerySlider"), {
@@ -22,6 +23,20 @@ export default function HeroGallery() {
                     background: `linear-gradient(0deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), linear-gradient(360deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.464) 100%)`,
                 }}
             />
+            {/* Перше фото рендериться на сервері (LCP і перегляд без JS); слайдер лягає поверх після завантаження */}
+            {HERO_GALLERY_IMAGES[0] && (
+                <Image
+                    src={HERO_GALLERY_IMAGES[0].url}
+                    alt={HERO_GALLERY_IMAGES[0].alt}
+                    fill
+                    className="object-cover"
+                    sizes="100vw"
+                    priority
+                    fetchPriority="high"
+                    placeholder="blur"
+                    blurDataURL={HERO_GALLERY_IMAGES[0].blurDataURL}
+                />
+            )}
             <HeroGallerySlider images={HERO_GALLERY_IMAGES} />
         </div>
     );

@@ -13,6 +13,7 @@ import { BurgerMenuButton } from "./burgerMenu/BurgerMenuButton";
 import { useState } from "react";
 import { useMotionValueEvent } from "framer-motion";
 import BurgerMenu from "./burgerMenu/BurgerMenu";
+import SiteSearch from "../siteSearch/SiteSearch";
 
 interface HeaderProps {
     dynamicPagesList: DynamicPage[];
@@ -37,7 +38,7 @@ export default function Header({ dynamicPagesList }: HeaderProps) {
                 <div
                     className={clsx(
                         "absolute inset-y-0 left-1/2 -translate-x-1/2 -z-10 rounded-full transition duration-300 ease-in-out",
-                        "w-[calc(100%-0.5rem)] sm:max-w-[calc(640px-0.5rem)] md:max-w-[calc(768px-0.5rem)] lg:max-w-[calc(1024px-4rem)] xl:max-w-[calc(1280px-4rem)]",
+                        "w-[calc(100%-0.5rem)] sm:w-[calc(100%-1rem)] lg:w-[calc(100%-2rem)] xl:w-[calc(100%-5rem)] 2xl:w-[calc(100%-7rem)] max-w-[calc(1920px-7rem)]",
                         (isScrolled || isBurgerMenuOpened) &&
                             "bg-white/6 shadow-[0px_4px_12px_0px_#FFFFFF1F_inset] backdrop-blur-[38px]"
                     )}
@@ -50,19 +51,23 @@ export default function Header({ dynamicPagesList }: HeaderProps) {
                             width={48}
                             height={48}
                             sizes="(max-width: 786px) 32px, 48px"
+                            loading="eager"
                             className="w-12 h-12 lg:w-18 lg:h-18 rounded-full"
                         />
                     </Link>
                     <div className="flex items-center xl:gap-21 space-between gap-3 lg:gap-[16px]">
                         <Navigation dynamicPagesList={dynamicPagesList} />
-                        <Link href="/kontakt-os" className="hidden lg:block">
-                            <MainButton
-                                className="hidden lg:flex w-[150px] xl:w-[217px] h-12"
-                                variant="outline"
-                            >
-                                Kontakt os
-                            </MainButton>
-                        </Link>
+                        <div className="flex items-center gap-3">
+                            <SiteSearch dynamicPagesList={dynamicPagesList} />
+                            <Link href="/kontakt-os" className="hidden lg:block">
+                                <MainButton
+                                    className="hidden lg:flex w-[150px] xl:w-[217px] h-12"
+                                    variant="outline"
+                                >
+                                    Kontakt os
+                                </MainButton>
+                            </Link>
+                        </div>
                         <a
                             href={`tel:${CONTACT_PHONE}`}
                             target="_blank"

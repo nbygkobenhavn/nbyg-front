@@ -3,17 +3,65 @@ import SectionTitle from "@/components/shared/titles/SectionTitle";
 import { SanityImage } from "@/components/shared/SanityImage";
 import { urlFor } from "@/lib/sanity/image";
 import Link from "next/link";
-import MainButton from "@/components/shared/buttons/MainButton";
 import type {
   BlogPostContentGallerySection,
   BlogPostContentImage,
   BlogPostContentTable,
+  BlogPostLinkMarkDef,
 } from "@/types/blogPost";
 import type { SanityImage as SanityImageType } from "@/types/page";
 import GallerySlider from "@/components/shared/sections/gallerySection/GallerySlider";
 import React from "react";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
+import type { BlogImageGrid } from "@/utils/groupBlogImages";
+
+function BlogContentLink({
+  value,
+  children,
+}: {
+  value?: BlogPostLinkMarkDef;
+  children: React.ReactNode;
+}) {
+  const href = value?.href;
+  // Посилання на видалену/неопубліковану сторінку: показуємо просто текст
+  if (!href) return <>{children}</>;
+
+  const isExternal = /^https?:\/\//i.test(href);
+  const blank = value?.blank || false;
+  const rel = blank || isExternal ? "noopener noreferrer" : undefined;
+  const target = blank ? "_blank" : undefined;
+
+  if (value?.style === "button") {
+    return (
+      <Link
+        href={href}
+        target={target}
+        rel={rel}
+        className="not-prose group my-2 inline-flex items-center justify-center gap-3 min-w-[260px] h-14 px-9 rounded-full bg-white text-black text-[15px] font-medium leading-[143%] no-underline button-shadow-white transition duration-300 active:scale-[98%] xl:hover:bg-beige"
+      >
+        <span>{children}</span>
+        <span
+          aria-hidden="true"
+          className="transition-transform duration-300 xl:group-hover:translate-x-1"
+        >
+          →
+        </span>
+      </Link>
+    );
+  }
+
+  return (
+    <Link
+      href={href}
+      target={target}
+      rel={rel}
+      className="text-beige underline decoration-beige/50 underline-offset-4 decoration-1 transition-colors duration-300 xl:hover:text-white xl:hover:decoration-white"
+    >
+      {children}
+    </Link>
+  );
+}
 
 const BLOG_CONTENT_IMAGE_SIZES =
   "(max-width: 1024px) 100vw, min(896px, calc(100vw - 8rem))";
@@ -23,7 +71,8 @@ function blogContentImageUrl(image: BlogPostContentImage) {
 }
 
 export const getBlogPortableTextComponents = (
-  slug: string
+  slug: string,
+  headingIds: Record<string, string> = {}
 ): Partial<PortableTextComponents> => ({
   block: {
     // Звичайний параграф <p>
@@ -66,6 +115,7 @@ export const getBlogPortableTextComponents = (
         <SectionTitle
           key={key}
           uniqueKey={key}
+          id={value?._key ? headingIds[value._key] : undefined}
           className="not-last:mb-8 not-first:mt-20 text-[24px] lg:text-[32px] font-light leading-[120%]"
         >
           {titleText}
@@ -152,23 +202,12 @@ export const getBlogPortableTextComponents = (
       <strong className="font-medium">{children}</strong>
     ),
     em: ({ children }) => <em className="italic">{children}</em>,
-    link: ({ value, children }) => {
-      const href = value?.href || "#";
-      const blank = value?.blank || false;
-
-      return (
-        <Link
-          href={href}
-          target={blank ? "_blank" : undefined}
-          rel={blank ? "noopener noreferrer" : undefined}
-          className="inline-block min-w-[235px] mb-8"
-        >
-          <MainButton variant="outline" className="h-12 px-8">
-            {children}
-          </MainButton>
-        </Link>
-      );
-    },
+    link: ({ value, children }) => (
+      <BlogContentLink value={value}>{children}</BlogContentLink>
+    ),
+    internalLink: ({ value, children }) => (
+      <BlogContentLink value={value}>{children}</BlogContentLink>
+    ),
   },
   types: {
     image: ({ value }: { value: BlogPostContentImage }) => {
@@ -186,7 +225,9 @@ export const getBlogPortableTextComponents = (
           exit="exit"
           viewport={{ once: true, amount: 0.1 }}
           variants={fadeInAnimation({ scale: 0.95, y: 20, delay: 0.2 })}
-          className="m-0 my-4 w-full min-w-0 max-w-none overflow-hidden rounded-[12px]"
+          className={`m-0 my-8 min-w-0 overflow-hidden rounded-[12px] ${
+            h > w ? "mx-auto w-full max-w-[480px]" : "w-full max-w-[860px]"
+          }`}
         >
           <SanityImage
             src={imageUrl}
@@ -194,9 +235,42 @@ export const getBlogPortableTextComponents = (
             width={w}
             height={h}
             sizes={BLOG_CONTENT_IMAGE_SIZES}
-            className="block h-auto w-full max-w-full max-h-[80dvh] object-contain"
+            className={`block w-full object-cover ${
+              h > w ? "aspect-[4/5]" : "aspect-[16/10]"
+            }`}
           />
         </motion.figure>
+      );
+    },
+    imageGrid: ({ value }: { value: BlogImageGrid }) => {
+      const images = value?.images ?? [];
+      const cols =
+        images.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+      return (
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          exit="exit"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={fadeInAnimation({ scale: 0.95, y: 20, delay: 0.2 })}
+          className={`not-prose my-8 grid grid-cols-1 gap-3 lg:gap-4 ${cols}`}
+        >
+          {images.map((img) => (
+            <figure
+              key={img._key}
+              className="m-0 overflow-hidden rounded-[12px]"
+            >
+              <SanityImage
+                src={urlFor(img).width(1000).height(1000).fit("crop").auto("format").url()}
+                alt={img.alt ?? ""}
+                width={1000}
+                height={1000}
+                sizes="(max-width: 640px) 100vw, 33vw"
+                className="block aspect-square w-full object-cover"
+              />
+            </figure>
+          ))}
+        </motion.div>
       );
     },
     gallerySection: ({

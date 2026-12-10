@@ -11,7 +11,10 @@ export function getDefaultMetadata(path: string = "/"): Metadata {
     metadataBase: new URL(SITE_URL),
     title: "Nbyg – Tagfirma i København | Tagrenovering & Træterrasser",
     description:
-      "Professionelt tagfirma i København med speciale i tagrenovering, nyt tag og opbygning af træterrasser. Få et gratis og uforpligtende tilbud fra Nbyg i dag.",
+      "Tagfirma i København: nyt tag, tagrenovering og træterrasser. Få et gratis og uforpligtende tilbud fra Nbyg i dag.",
+    authors: [{ name: "Nbyg København", url: SITE_URL || undefined }],
+    creator: "Nbyg København",
+    publisher: "Nbyg København",
     alternates: {
       canonical: canonicalUrl,
       languages: {
@@ -30,7 +33,7 @@ export function getDefaultMetadata(path: string = "/"): Metadata {
     openGraph: {
       title: "Nbyg – Tagfirma i København | Tagrenovering & Træterrasser",
       description:
-        "Professionelt tagfirma i København med speciale i tagrenovering, nyt tag og opbygning af træterrasser. Få et gratis og uforpligtende tilbud fra Nbyg i dag.",
+        "Tagfirma i København: nyt tag, tagrenovering og træterrasser. Få et gratis og uforpligtende tilbud fra Nbyg i dag.",
       images: [
         {
           url: `${SITE_URL}/opengraph-image.jpg`,
@@ -41,7 +44,7 @@ export function getDefaultMetadata(path: string = "/"): Metadata {
       ],
       type: "website",
       locale: "da_DK",
-      siteName: "Nbyg",
+      siteName: "Nbyg København",
     },
   };
 }

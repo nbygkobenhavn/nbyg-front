@@ -228,13 +228,13 @@
     grid-template-rows: auto repeat(var(--rows-count, 1), 1fr);
   }
 
-  .large-table-slider .table-list-grid > h3 {
+  .large-table-slider .table-list-grid th {
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .large-table-slider .table-list-grid > div:not(h3) {
+  .large-table-slider .table-list-grid td {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -367,13 +367,13 @@
       grid-template-rows: auto repeat(var(--rows-count, 1), 1fr);
     }
 
-    .large-table-wrapper .table-list-grid > h3 {
+    .large-table-wrapper .table-list-grid th {
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .large-table-wrapper .table-list-grid > div:not(h3) {
+    .large-table-wrapper .table-list-grid td {
       display: flex;
       align-items: center;
       justify-content: center;

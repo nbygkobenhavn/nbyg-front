@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, ReactNode, RefObject } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import ShevronIcon from "../icons/ShevronIcon";
 
 interface PaginationProps<T> {
@@ -19,9 +19,10 @@ export default function Pagination<T>({
   className = "",
 }: PaginationProps<T>) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const page = Number(searchParams.get("page")) || 1;
-  const [currentPage, setCurrentPage] = useState(page);
+  // Сторінка 1 рендериться на сервері, тож картки й посилання є в HTML
+  // для Google та AI-ботів. useSearchParams тут не використовуємо: він
+  // вимикає серверний рендер списку (у HTML лишався тільки Loader).
+  const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = useItemsPerPage();
   const totalPages = Math.ceil(items.length / itemsPerPage);
   const currentItems = items.slice(
@@ -30,8 +31,16 @@ export default function Pagination<T>({
   );
 
   useEffect(() => {
-    setCurrentPage(parseInt(searchParams.get("page") || "1", 10));
-  }, [searchParams]);
+    const syncFromUrl = () => {
+      const fromUrl = Number(
+        new URLSearchParams(window.location.search).get("page")
+      );
+      setCurrentPage(fromUrl > 0 ? fromUrl : 1);
+    };
+    syncFromUrl();
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, []);
 
   const handlePageChange = (page: number) => {
     if (page < 1 || page > totalPages) return;
@@ -44,7 +53,7 @@ export default function Pagination<T>({
       });
     });
 
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     params.set("page", page.toString());
     router.push(`?${params.toString()}`, { scroll: false });
   };

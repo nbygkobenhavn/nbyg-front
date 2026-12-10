@@ -231,6 +231,12 @@ export async function GET() {
         changefreq: "monthly",
         priority: 0.5,
       },
+      {
+        loc: "/privatlivspolitik",
+        lastmod: new Date().toISOString(),
+        changefreq: "yearly",
+        priority: 0.3,
+      },
     ];
 
     // Динамічні сторінки

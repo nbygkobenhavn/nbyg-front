@@ -36,9 +36,9 @@ export default function SocialsGroup({
                     target="_blank"
                     rel="noopener noreferrer nofollow"
                     aria-label="facebook"
-                    className="w-full h-full flex items-center justify-center xl:hover:opacity-80 transition-opacity duration-300"
+                    className="group w-full h-full flex items-center justify-center"
                 >
-                    <FacebookIcon className="text-white " />
+                    <FacebookIcon className="text-white transition-colors duration-300 group-hover:text-beige" />
                 </a>
             </motion.li>
             <motion.li
@@ -56,9 +56,9 @@ export default function SocialsGroup({
                     target="_blank"
                     rel="noopener noreferrer nofollow"
                     aria-label="youtube"
-                    className="w-full h-full flex items-center justify-center xl:hover:opacity-80 transition-opacity duration-300"
+                    className="group w-full h-full flex items-center justify-center"
                 >
-                    <YouTubeIcon className="text-white" />
+                    <YouTubeIcon className="text-white transition-colors duration-300 group-hover:text-beige" />
                 </a>
             </motion.li>
             <motion.li
@@ -77,11 +77,11 @@ export default function SocialsGroup({
                     rel="noopener noreferrer nofollow"
                     aria-label="instagram"
                     className={twMerge(
-                        "w-full h-full flex items-center justify-center xl:hover:opacity-80 transition-opacity duration-300 outline-none focus-visible:outline-none",
+                        "group w-full h-full flex items-center justify-center outline-none focus-visible:outline-none",
                         buttonClassName
                     )}
                 >
-                    <InstagramIcon className="text-white" />
+                    <InstagramIcon className="text-white transition-colors duration-300 group-hover:text-beige" />
                 </a>
             </motion.li>
         </ul>
