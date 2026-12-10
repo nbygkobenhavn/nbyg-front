@@ -146,7 +146,8 @@ export default function SiteSearch({ dynamicPagesList, className }: SiteSearchPr
     }, [openSearch, close]);
 
     useEffect(() => {
-        if (open) setTimeout(() => inputRef.current?.focus(), 50);
+        // Don't pop up the phone keyboard while the microphone is listening.
+        if (open && !recognitionRef.current) setTimeout(() => inputRef.current?.focus(), 50);
     }, [open]);
 
     const startListening = () => {
@@ -189,14 +190,19 @@ export default function SiteSearch({ dynamicPagesList, className }: SiteSearchPr
         <>
             <button
                 type="button"
-                onClick={openSearch}
-                aria-label="Søg på siden"
+                onClick={() => {
+                    openSearch();
+                    // Start listening right away (needs this click as the user gesture).
+                    if (voiceSupported && !listening) startListening();
+                }}
+                aria-label={voiceSupported ? "Søg med stemmen" : "Søg på siden"}
+                title="Stemmesøgning"
                 className={twMerge(
                     "flex items-center justify-center size-8 lg:size-12 rounded-full border border-white/70 text-white transition-colors duration-300 hover:border-beige hover:text-beige cursor-pointer",
                     className
                 )}
             >
-                <SearchIcon className="size-4 lg:size-5" />
+                <MicIcon className="size-4 lg:size-5" />
             </button>
 
             <AnimatePresence>
