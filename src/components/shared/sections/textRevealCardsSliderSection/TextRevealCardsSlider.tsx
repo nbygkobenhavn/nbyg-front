@@ -37,7 +37,7 @@ export default function TextRevealCardsSlider({
       component={component}
       swiperClassName="text-reveal-cards-slider"
       buttonsClassName="sm:flex-row sm:items-center sm:justify-between pr-8 lg:pr-30 sm:mr-[calc(100%-640px)] md:mr-[calc(100%-768px)] 
-          lg:mr-[calc(100%-1024px)] xl:mr-[calc(100%-1280px)]"
+          lg:mr-[calc(100%-1024px)] xl:mr-[max(0px,calc(100%-1440px))] 2xl:mr-[max(0px,calc(100%-1600px))]"
     >
       {slides.map((slide, idx) => (
         <SwiperSlide key={idx}>

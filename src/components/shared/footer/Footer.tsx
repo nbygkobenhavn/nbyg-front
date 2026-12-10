@@ -10,14 +10,20 @@ import {
 import { contactsPhoneRegex } from "@/regex/regex";
 import Rights from "./Rights";
 import FooterWordmark from "./FooterWordmark";
+import FooterNav from "./FooterNav";
+import type { DynamicPage } from "@/types/dynamicPage";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
-export default function Footer() {
+interface FooterProps {
+    dynamicPagesList?: DynamicPage[] | null;
+}
+
+export default function Footer({ dynamicPagesList }: FooterProps) {
     return (
         <footer className="pt-15 lg:pt-[138px]">
             <Container className="flex flex-col items-center">
-                <div className="flex flex-col md:flex-row justify-between w-full lg:mb-12.5">
+                <div className="flex flex-col md:flex-row justify-between w-full md:mb-10 lg:mb-12.5">
                     <div className="flex flex-col items-center md:items-start mb-4.5 md:mb-0">
                         <motion.h2
                             variants={fadeInAnimation({ delay: 0.2, y: 20 })}
@@ -103,6 +109,8 @@ export default function Footer() {
                         </div>
                     </div>
                 </div>
+
+                <FooterNav dynamicPagesList={dynamicPagesList} />
 
                 <Rights />
             </Container>
