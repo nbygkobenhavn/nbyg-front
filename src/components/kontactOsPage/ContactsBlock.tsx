@@ -5,10 +5,9 @@ import PhoneCallingIcon from "../shared/icons/PhoneCallingIcon";
 import ChatLikeIcon from "../shared/icons/ChatLikeIcon";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import {
-    ADDRESS,
-    ADDRESS_URL,
     CONTACT_PHONE,
     EMAIL,
+    SERVICE_AREA,
 } from "@/constants/constants";
 import * as motion from "motion/react-client";
 import { contactsPhoneRegex } from "@/regex/regex";
@@ -97,17 +96,11 @@ export default function ContactsBlock() {
                                 </div>
                                 <div>
                                     <p className="text-[18px] leading-[125%] lg:text-[20px] font-light font-find-sans-pro uppercase mb-2 lg:mb-4">
-                                        Adresse:
+                                        Område:
                                     </p>
-                                    <a
-                                        href={ADDRESS_URL}
-                                        className="text-[14px] leading-[142%] lg:text-[16px] lg:leading-[125%] font-medium text-shadow-white"
-                                        aria-label="address"
-                                        target="_blank"
-                                        rel="noopener noreferrer nofollow"
-                                    >
-                                        {ADDRESS}
-                                    </a>
+                                    <p className="text-[14px] leading-[142%] lg:text-[16px] lg:leading-[125%] font-medium text-shadow-white">
+                                        {SERVICE_AREA}
+                                    </p>
                                 </div>
                             </motion.li>
                             <motion.li
