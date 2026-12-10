@@ -7,6 +7,7 @@ export const EMAIL = "nbygkobenhavn.kunder@gmail.com";
 
 export const CVR = "38879723";
 
+export const CODE_SITE_URL = "https://www.code-site.art/";
 export const WEB_BOND_URL = "https://webbond.dk/";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/nbyg_bornholm/";
