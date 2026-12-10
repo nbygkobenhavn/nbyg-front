@@ -69,7 +69,7 @@ export default function WhyUs() {
                             delay: 0.3,
                         })}
                         id="card-1"
-                        className="w-full lg:w-[41%] lg:max-w-[472px] bg-[linear-gradient(146.79deg,var(--color-gradient-brown-dark)_8.8%,var(--color-black)_104.55%)] rounded-[12px] p-[1.5px]"
+                        className="w-full lg:w-[41%] lg:max-w-[472px] xl:w-auto xl:flex-[1.6] xl:max-w-none bg-[linear-gradient(146.79deg,var(--color-gradient-brown-dark)_8.8%,var(--color-black)_104.55%)] rounded-[12px] p-[1.5px]"
                     >
                         <div className="w-full h-full bg-black rounded-[12px] pt-[31px] flex flex-col justify-between overflow-hidden">
                             <motion.h3
@@ -138,7 +138,7 @@ export default function WhyUs() {
                             delay: 0.7,
                         })}
                         id="card-2"
-                        className="w-full lg:max-w-[275px] bg-[linear-gradient(316.28deg,var(--color-gradient-brown-dark)_6.67%,var(--color-black)_95.76%)] rounded-[12px] p-[1.5px]"
+                        className="w-full lg:max-w-[275px] xl:flex-1 xl:max-w-[340px] bg-[linear-gradient(316.28deg,var(--color-gradient-brown-dark)_6.67%,var(--color-black)_95.76%)] rounded-[12px] p-[1.5px]"
                     >
                         <div className="w-full h-full relative bg-black pt-[191px] lg:pt-[186px] pl-4 pr-19 lg:pr-4 pb-8 lg:pb-6 rounded-[12px] overflow-hidden flex flex-col">
                             <motion.div
@@ -205,7 +205,7 @@ export default function WhyUs() {
                             delay: 1.1,
                         })}
                         id="card-3"
-                        className="w-full lg:w-[33%] lg:max-w-[374px] bg-[linear-gradient(129.15deg,var(--color-gradient-brown-dark)_21.74%,var(--color-black)_103.38%)] rounded-[12px] p-[1.5px]"
+                        className="w-full lg:w-[33%] lg:max-w-[374px] xl:w-auto xl:flex-[1.3] xl:max-w-none bg-[linear-gradient(129.15deg,var(--color-gradient-brown-dark)_21.74%,var(--color-black)_103.38%)] rounded-[12px] p-[1.5px]"
                     >
                         <div className="w-full h-full bg-black rounded-[12px] overflow-hidden flex flex-col">
                             <div className="py-8 px-4 flex-1">

@@ -10,7 +10,9 @@ import {
 export type BlogPostContentBlock = {
   _key: string;
   _type: "block";
-  style?: "h2" | "h3" | "normal";
+  style?: "h2" | "h3" | "h4" | "normal";
+  listItem?: "bullet" | "number";
+  level?: number;
   children: Array<{
     _key: string;
     _type: "span";
@@ -21,12 +23,19 @@ export type BlogPostContentBlock = {
       blank?: boolean;
     };
   }>;
-  markDefs?: Array<{
-    _key: string;
-    _type: "link";
-    href: string;
-    blank?: boolean;
-  }>;
+  markDefs?: BlogPostLinkMarkDef[];
+};
+
+/** "text" = inline link in a sentence, "button" = standalone CTA button. */
+export type BlogPostLinkStyle = "text" | "button";
+
+export type BlogPostLinkMarkDef = {
+  _key: string;
+  _type: "link" | "internalLink";
+  /** For internalLink resolved in GROQ from the referenced document. */
+  href: string | null;
+  blank?: boolean;
+  style?: BlogPostLinkStyle | null;
 };
 
 export type BlogPostContentImage = {

@@ -13,7 +13,7 @@ export default function Container({
   return (
     <div
       className={twMerge(
-        `xs:max-w-full sm:max-w-[640px] md:max-w-3xl lg:max-w-5xl xl:max-w-7xl px-4 lg:px-15 mx-auto`,
+        `w-full max-w-[1920px] px-4 sm:px-6 lg:px-10 xl:px-16 2xl:px-20 mx-auto`,
         className
       )}
     >

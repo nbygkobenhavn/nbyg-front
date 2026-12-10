@@ -34,8 +34,7 @@ export default function BeforeAfterSlider({ slides }: BeforeAfterSliderProps) {
       }}
       buttonsPosition="center"
       swiperClassName="before-after-slider"
-      buttonsClassName="pr-8 lg:pr-30 sm:mr-[calc(100%-640px)] md:mr-[calc(100%-768px)] 
-          lg:mr-[calc(100%-1024px)] xl:mr-[calc(100%-1280px)]"
+      buttonsClassName="pr-8 sm:pr-0 sm:mr-12 lg:mr-20 xl:mr-32 2xl:mr-40"
     >
       {slides.map((slide, idx) => (
         <SwiperSlide key={idx}>
