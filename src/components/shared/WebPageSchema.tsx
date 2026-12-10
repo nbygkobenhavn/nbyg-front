@@ -6,6 +6,8 @@ interface WebPageSchemaProps {
   url: string;
   datePublished: string;
   dateModified?: string;
+  /** @id головної сутності сторінки (напр. `${url}#service`) */
+  mainEntityId?: string;
 }
 
 export default function WebPageSchema({
@@ -13,6 +15,7 @@ export default function WebPageSchema({
   url,
   datePublished,
   dateModified,
+  mainEntityId,
 }: WebPageSchemaProps) {
   const schema = {
     "@context": "https://schema.org",
@@ -26,6 +29,7 @@ export default function WebPageSchema({
     datePublished,
     dateModified: dateModified ?? datePublished,
     publisher: { "@id": ORGANIZATION_ID },
+    ...(mainEntityId && { mainEntity: { "@id": mainEntityId } }),
   };
 
   return <JsonLd data={schema} />;

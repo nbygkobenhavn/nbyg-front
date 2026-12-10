@@ -52,7 +52,7 @@ export default function Hero() {
           className="max-w-[685px]"
         >
           Se udvalgte projekter udført af Nbyg – tag, terrasse og renovering i
-          København og på Bornholm. Få inspiration til dit næste byggeprojekt.
+          København og omegn. Få inspiration til dit næste byggeprojekt.
         </motion.p>
       </Container>
     </motion.section>

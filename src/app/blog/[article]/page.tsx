@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import Hero from "@/components/articlePage/hero/Hero";
 import { BLOG_POST_BY_SLUG_QUERY, ALL_BLOG_POSTS_QUERY } from "@/lib/queries";
 import { BlogPost, BlogPostPreview } from "@/types/blogPost";
@@ -19,9 +19,9 @@ import ArticleMeta, {
   BLOG_AUTHOR_NAME,
   getReadingMinutes,
 } from "@/components/articlePage/articleMeta/ArticleMeta";
-import { SchemaJson } from "@/components/shared/SchemaJson";
 import ArticleSchema from "@/components/shared/ArticleSchema";
-import { getDynamicPageSchemaJson } from "@/utils/getDynamicPageSchemaJson";
+import { BLOG_SLUG_RENAMES, getSlugAliases } from "@/utils/blogSlugRedirects";
+import { getRelatedPosts, isOffGeoPost } from "@/utils/blogSilo";
 import { getCanonicalUrl } from "@/utils/getCanonicalUrl";
 import TableOfContents from "@/components/articlePage/tableOfContents/TableOfContents";
 import { getBlogH2Headings } from "@/utils/blogHeadings";
@@ -67,6 +67,9 @@ export async function generateMetadata({
 
   return {
     ...base,
+    // Борнхольм-статті належать окремому силосу (n-byg.dk): не індексуємо
+    // їх на копенгагенському сайті, щоб не змішувати гео-сигнали.
+    ...(isOffGeoPost(article) && { robots: { index: false, follow: true } }),
     authors: [{ name: BLOG_AUTHOR_NAME, url: "/om-os" }],
     openGraph: {
       ...base.openGraph,
@@ -98,15 +101,35 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     await fetchSanityData<BlogPostPreview[]>(ALL_BLOG_POSTS_QUERY);
 
   if (!currentArticle) {
+    // Старий/новий slug після перейменування: ведемо на той, що опублікований.
+    for (const alias of getSlugAliases(article)) {
+      const exists = await fetchSanityData<{ slug: string } | null>(
+        BLOG_POST_BY_SLUG_QUERY,
+        { slug: alias }
+      );
+      if (exists) {
+        if (BLOG_SLUG_RENAMES[article] === alias) {
+          permanentRedirect(`/blog/${alias}`);
+        }
+        redirect(`/blog/${alias}`);
+      }
+    }
     notFound();
   }
 
   const { heroTitle, slug } = currentArticle;
   const headings = getBlogH2Headings(currentArticle.content);
 
-  const schemaJson = await getDynamicPageSchemaJson(BLOG_POST_BY_SLUG_QUERY, {
-    slug: article,
-  });
+  // Статичні schema-файли з Sanity (seo.schemaJson) для статей НЕ виводимо:
+  // у них www-URL, неіснуючі шляхи (/tegltag/, /nyt-tag/), логотип із wp-content
+  // і окрема сутність "Nbyg København" без @id. BlogPosting, FAQPage і
+  // BreadcrumbList генеруються з контенту сторінки.
+  const relatedPosts = getRelatedPosts(
+    blogPosts?.find((post) => post.slug === currentArticle.slug) ?? {
+      slug: currentArticle.slug,
+    },
+    blogPosts
+  );
 
   const crumbs = [
     { label: "Hjem", href: "/" },
@@ -122,10 +145,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <>
-      <SchemaJson
-        schemaJson={schemaJson}
-        extraGeneratedTypes={["Article", "BlogPosting"]}
-      />
       {currentArticle._createdAt && (
         <ArticleSchema
           headline={heroTitle}
@@ -162,14 +181,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </div>
           <div className="hidden lg:block w-80 shrink-0">
             <RecommendedPostsDesktop
-              posts={blogPosts}
-              uniqueKey={`blog-${currentArticle.slug}-recommended-posts-mobile`}
+              posts={relatedPosts}
+              uniqueKey={`blog-${currentArticle.slug}-recommended-posts-desktop`}
             />
           </div>
         </Container>
         <div className="lg:hidden">
           <RecommendedPostsMobile
-            posts={blogPosts}
+            posts={relatedPosts}
             uniqueKey={`blog-${currentArticle.slug}-recommended-posts-mobile`}
           />
         </div>

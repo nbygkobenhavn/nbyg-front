@@ -53,7 +53,7 @@ const GET_DYNAMIC_PAGES_SLUGS = `{
       _updatedAt
     }
   },
-  "blogPosts": *[_type == "blogPost"]{
+  "blogPosts": *[_type == "blogPost" && !(slug.current match "*bornholm*")]{
     "slug": slug.current,
     _updatedAt
   }
@@ -73,7 +73,8 @@ async function fetchSanityDataServer<T>(
 
 type SitemapUrl = {
   loc: string;
-  lastmod: string;
+  /** Без lastmod для статичних сторінок: "зараз" при кожному запиті вчить Google ігнорувати lastmod */
+  lastmod?: string;
   changefreq: string;
   priority: number;
 };
@@ -154,8 +155,7 @@ function generateSitemapXml(urls: SitemapUrl[]): string {
 
       return `  <url>
     <loc>${fullUrl}</loc>
-    <lastmod>${formatDate(url.lastmod)}</lastmod>
-    <changefreq>${url.changefreq}</changefreq>
+${url.lastmod ? `    <lastmod>${formatDate(url.lastmod)}</lastmod>\n` : ""}    <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`;
     })
@@ -173,67 +173,56 @@ export async function GET() {
     const staticPages: SitemapUrl[] = [
       {
         loc: "/",
-        lastmod: new Date().toISOString(),
         changefreq: "weekly",
         priority: 1.0,
       },
       {
         loc: "/blog",
-        lastmod: new Date().toISOString(),
         changefreq: "monthly",
         priority: 0.8,
       },
       {
         loc: "/byggeydelser",
-        lastmod: new Date().toISOString(),
         changefreq: "monthly",
         priority: 0.9,
       },
       {
         loc: "/projects",
-        lastmod: new Date().toISOString(),
         changefreq: "monthly",
         priority: 0.8,
       },
       {
         loc: "/galleri",
-        lastmod: new Date().toISOString(),
         changefreq: "monthly",
         priority: 0.8,
       },
       {
         loc: "/om-os",
-        lastmod: new Date().toISOString(),
         changefreq: "monthly",
         priority: 0.7,
       },
       {
         loc: "/kontakt-os",
-        lastmod: new Date().toISOString(),
         changefreq: "monthly",
         priority: 0.7,
       },
       {
         loc: "/tagprisberegner",
-        lastmod: new Date().toISOString(),
         changefreq: "monthly",
         priority: 0.6,
       },
       {
         loc: "/terrasseprisberegner",
-        lastmod: new Date().toISOString(),
         changefreq: "monthly",
         priority: 0.6,
       },
       {
         loc: "/cookiepolitik",
-        lastmod: new Date().toISOString(),
         changefreq: "monthly",
         priority: 0.5,
       },
       {
         loc: "/privatlivspolitik",
-        lastmod: new Date().toISOString(),
         changefreq: "yearly",
         priority: 0.3,
       },

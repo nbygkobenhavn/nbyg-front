@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Projekter | Nbyg København",
     description:
-      "Se udvalgte projekter udført af Nbyg – tag, terrasse og renovering i København og på Bornholm.",
+      "Se udvalgte projekter udført af Nbyg – tag, terrasse og renovering i København og omegn.",
     alternates: {
       canonical: canonicalUrl,
     },

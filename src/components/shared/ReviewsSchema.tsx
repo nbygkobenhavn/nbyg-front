@@ -1,10 +1,10 @@
 import JsonLd from "./JsonLd";
 import { ORGANIZATION_ID } from "@/utils/schema/constants";
-import { reviewsData } from "@/components/homePage/reviews/reviewsData";
+import { schemaReviews } from "@/components/homePage/reviews/schemaReviews";
 
-/** Відгуки, які видно на головній, як Review сутності #organization. */
+/** Відгуки з головної (без борнхольмських) як Review сутності #organization. */
 export default function ReviewsSchema() {
-  const reviews = reviewsData.filter((r) => r.text && r.name);
+  const reviews = schemaReviews;
   if (!reviews.length) return null;
 
   const schema = {

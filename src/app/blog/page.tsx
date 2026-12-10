@@ -11,6 +11,7 @@ import { getPageMetadata } from "@/utils/getPageMetadata";
 import { BLOG_PAGE_QUERY } from "@/lib/queries";
 import { SchemaJson } from "@/components/shared/SchemaJson";
 import { getPageSchemaJson } from "@/utils/getPageSchemaJson";
+import AllArticles from "@/components/blogPage/allArticles/AllArticles";
 import PageTypeSchema from "@/components/shared/PageTypeSchema";
 import { getCanonicalUrl } from "@/utils/getCanonicalUrl";
 
@@ -54,6 +55,7 @@ export default async function BlogPage() {
       <Suspense fallback={<Loader />}>
         <BlogList blogPosts={blogPosts} />
       </Suspense>
+      <AllArticles posts={blogPosts} />
     </>
   );
 }

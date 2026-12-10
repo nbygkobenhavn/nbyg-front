@@ -25,11 +25,30 @@ export async function GET() {
   // Нормалізуємо - прибираємо trailing slash
   baseUrl = baseUrl.replace(/\/+$/, "");
 
-  const robotsTxt = `
-User-agent: *
+  // AI-пошуковики й асистенти дозволені явно (окрема група для кожного бота
+  // перекриває "*", тому Disallow: /api/ повторюється). Опис сайту для LLM: /llms.txt
+  const aiBots = [
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Google-Extended",
+    "Applebot-Extended",
+    "Bingbot",
+    "CCBot",
+  ];
+
+  const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /api/
 
+${aiBots.map((bot) => `User-agent: ${bot}\nAllow: /\nDisallow: /api/`).join("\n\n")}
+
+# LLM-oversigt: ${baseUrl}/llms.txt
 Sitemap: ${baseUrl}/sitemap.xml
 `;
 
