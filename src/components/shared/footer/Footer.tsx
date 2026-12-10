@@ -9,12 +9,13 @@ import {
 } from "@/constants/constants";
 import { contactsPhoneRegex } from "@/regex/regex";
 import Rights from "./Rights";
+import FooterWordmark from "./FooterWordmark";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
 export default function Footer() {
     return (
-        <footer className="py-15 lg:pt-[138px] lg:pb-[70px]">
+        <footer className="pt-15 pb-6 lg:pt-[138px] lg:pb-10 overflow-hidden">
             <Container className="flex flex-col items-center">
                 <div className="flex flex-col md:flex-row justify-between w-full lg:mb-12.5">
                     <div className="flex flex-col items-center md:items-start mb-4.5 md:mb-0">
@@ -104,6 +105,7 @@ export default function Footer() {
                 </div>
 
                 <Rights />
+                <FooterWordmark />
             </Container>
         </footer>
     );
