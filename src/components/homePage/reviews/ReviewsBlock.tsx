@@ -21,6 +21,7 @@ export default function ReviewsBlock({ reviews }: ReviewsBlockProps) {
             className="relative"
         >
             <SwiperWrapper
+                buttonsClassName="max-sm:top-auto max-sm:bottom-12 max-sm:left-5 max-sm:right-5 max-sm:items-end sm:-left-5 sm:-right-5 lg:-left-6 lg:-right-6"
                 swiperClassName="reviews-block"
                 breakpoints={{
                     0: {
@@ -37,8 +38,6 @@ export default function ReviewsBlock({ reviews }: ReviewsBlockProps) {
                     },
                 }}
                 loop={true}
-                buttonsPosition="onSlides"
-                buttonsClassName="sm:absolute sm:top-[28%] sm:left-[-30px] sm:right-[-30px] z-20"
             >
                 {reviews.map(review => (
                     <SwiperSlide key={review.id}>

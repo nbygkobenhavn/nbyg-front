@@ -29,8 +29,8 @@ export default function MaterialsSlider({ slides }: MaterialsSliderProps) {
           slidesPerView: "auto",
         },
       }}
+      fullBleed
       swiperClassName="materials-slider"
-      buttonsClassName="pr-8 sm:pr-0 sm:mr-12 lg:mr-20 xl:mr-32 2xl:mr-40"
     >
       {slides.map((slide, idx) => (
         <SwiperSlide key={idx}>
