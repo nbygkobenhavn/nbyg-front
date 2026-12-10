@@ -28,13 +28,6 @@
       "telephone": "+45 91 84 28 57",
       "email": "nbygkobenhavn.kunder@gmail.com",
       "openingHours": "Mo-Fr 08:00-17:00",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Bolbyvej 2",
-        "addressLocality": "Klemensker",
-        "postalCode": "3782",
-        "addressCountry": "DK"
-      },
       "areaServed": [
         {
           "@type": "City",
