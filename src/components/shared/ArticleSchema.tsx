@@ -3,7 +3,9 @@ import { ORGANIZATION_ID } from "@/utils/schema/constants";
 
 interface ArticleSchemaProps {
   headline: string;
+  description?: string;
   url: string;
+  timeRequired?: string;
   datePublished: string;
   dateModified?: string;
   imageUrl?: string;
@@ -15,21 +17,30 @@ interface ArticleSchemaProps {
  */
 export default function ArticleSchema({
   headline,
+  description,
   url,
+  timeRequired,
   datePublished,
   dateModified,
   imageUrl,
 }: ArticleSchemaProps) {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline,
+    ...(description && { description }),
+    ...(timeRequired && { timeRequired }),
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     inLanguage: "da-DK",
     datePublished,
     dateModified: dateModified ?? datePublished,
-    author: { "@id": ORGANIZATION_ID },
+    author: {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: "Nbyg København",
+      url: "https://xn--nbygkbenhavn-zjb.dk/om-os",
+    },
     publisher: { "@id": ORGANIZATION_ID },
     ...(imageUrl && {
       image: {
