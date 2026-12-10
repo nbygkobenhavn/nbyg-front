@@ -5,9 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
 import type { DynamicPage } from "@/types/dynamicPage";
-import { fetchSanityData } from "@/utils/fetchSanityData";
 import {
-    SEARCH_INDEX_QUERY,
     type SearchGroup,
     type SearchIndexResponse,
     type SearchItem,
@@ -129,7 +127,11 @@ export default function SiteSearch({ dynamicPagesList, className }: SiteSearchPr
         setOpen(true);
         if (!loadedRef.current) {
             loadedRef.current = true;
-            fetchSanityData<SearchIndexResponse>(SEARCH_INDEX_QUERY)
+            fetch("/api/search-index")
+                .then((res) => {
+                    if (!res.ok) throw new Error("search index");
+                    return res.json() as Promise<SearchIndexResponse>;
+                })
                 .then((data) => setRemote(buildRemoteIndex(data)))
                 .catch(() => {
                     loadedRef.current = false;

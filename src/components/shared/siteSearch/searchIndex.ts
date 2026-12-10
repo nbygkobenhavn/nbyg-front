@@ -9,7 +9,7 @@ export interface SearchItem {
     description?: string;
 }
 
-/** Blog posts and projects, loaded on first open through /api/sanity. */
+/** Blog posts and projects, loaded on first open through /api/search-index. */
 export const SEARCH_INDEX_QUERY = `{
   "posts": *[_type == "blogPost" && defined(slug.current)] | order(_createdAt desc){
     "title": heroTitle,
