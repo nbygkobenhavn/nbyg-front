@@ -1,7 +1,7 @@
 # Om Nbyg København
 
 ## Hvem vi er
-Nbyg er et tømrer- og tagfirma registreret som Nbyg Bornholm ApS (CVR: 38879723). Virksomheden har afdelinger på Bornholm og i København og udfører håndværksopgaver for private boligejere.
+Nbyg er et tømrer- og tagfirma registreret som Nbyg Bornholm ApS (CVR: 38879723). Nbyg København udfører tømrer-, tag- og renoveringsopgaver for private boligejere i Storkøbenhavn.
 
 ## Hvad vi laver
 - Tagarbejde: nyt tag, tagrenovering, tegltag, ståltag, eternittag, tagpap
@@ -12,11 +12,10 @@ Nbyg er et tømrer- og tagfirma registreret som Nbyg Bornholm ApS (CVR: 38879723
 - Tilbygninger
 
 ## For hvem
-Private boligejere i København og omegn samt sommerhusejere på Bornholm.
+Private boligejere i København og omegn: villaer, rækkehuse, lejligheder og sommerhuse.
 
 ## Geografi
-Primært serviceområde: Storkøbenhavn inkl. Frederiksberg, Amager, Østerbro, Gentofte og Gladsaxe.
-Sekundært serviceområde: Bornholm.
+Serviceområde: Storkøbenhavn inkl. København, Frederiksberg, Amager, Østerbro, Gentofte og Gladsaxe.
 
 ## Garanti
 2 års garanti på alt tømrer- og byggearbejde. Op til 5 års garanti på større projekter som tag og terrasse.
@@ -27,7 +26,7 @@ Timepriser starter fra 350 kr. afhængigt af opgavetype. Vejledende m2-priser fi
 ## Kontakt
 - Telefon: +45 91 84 28 57
 - CVR: 38879723
-- Juridisk adresse: Bolbyvej 2, 3782 Klemensker, Bornholm
+- Kontakt og tilbud: https://xn--nbygkbenhavn-zjb.dk/kontakt-os
 
 ## Vigtige sider
 - https://xn--nbygkbenhavn-zjb.dk/

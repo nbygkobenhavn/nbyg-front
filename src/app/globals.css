@@ -228,13 +228,13 @@
     grid-template-rows: auto repeat(var(--rows-count, 1), 1fr);
   }
 
-  .large-table-slider .table-list-grid > h3 {
+  .large-table-slider .table-list-grid th {
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .large-table-slider .table-list-grid > div:not(h3) {
+  .large-table-slider .table-list-grid td {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -338,7 +338,8 @@
     }
 
     /* Перевизначаємо h-fit та shrink-0 для motion.div всередині large-table-wrapper */
-    .large-table-wrapper > div > div {
+    .large-table-wrapper > div > div,
+    .large-table-wrapper > div > table {
       height: 100% !important;
       flex: 1 1 auto !important;
       flex-shrink: 1 !important;
@@ -347,8 +348,8 @@
     }
 
     /* Специфічний селектор для table-list-grid */
-    .large-table-wrapper > div > div.table-list-grid,
-    .large-table-wrapper > div > div[class*="table-list-grid"] {
+    .large-table-wrapper > div > .table-list-grid,
+    .large-table-wrapper > div > [class*="table-list-grid"] {
       height: 100% !important;
       flex: 1 1 auto !important;
       flex-shrink: 1 !important;
@@ -367,13 +368,13 @@
       grid-template-rows: auto repeat(var(--rows-count, 1), 1fr);
     }
 
-    .large-table-wrapper .table-list-grid > h3 {
+    .large-table-wrapper .table-list-grid th {
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .large-table-wrapper .table-list-grid > div:not(h3) {
+    .large-table-wrapper .table-list-grid td {
       display: flex;
       align-items: center;
       justify-content: center;
