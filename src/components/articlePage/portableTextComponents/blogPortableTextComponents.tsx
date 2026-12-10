@@ -3,6 +3,7 @@ import SectionTitle from "@/components/shared/titles/SectionTitle";
 import { SanityImage } from "@/components/shared/SanityImage";
 import { urlFor } from "@/lib/sanity/image";
 import Link from "next/link";
+import TextLink from "@/components/shared/portableTextComponents/TextLink";
 import MainButton from "@/components/shared/buttons/MainButton";
 import type {
   BlogPostContentGallerySection,
@@ -152,6 +153,9 @@ export const getBlogPortableTextComponents = (
       <strong className="font-medium">{children}</strong>
     ),
     em: ({ children }) => <em className="italic">{children}</em>,
+    textLink: ({ value, children }) => (
+      <TextLink value={value}>{children}</TextLink>
+    ),
     link: ({ value, children }) => {
       const href = value?.href || "#";
       const blank = value?.blank || false;
