@@ -9,9 +9,11 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-const DISMISS_KEY = "nbyg-pwa-dismissed-at";
-const DISMISS_DAYS = 14;
-const SHOW_DELAY_MS = 6000;
+// Stored when the card is shown (not only when it's closed): one show per 30 days, per device
+const SHOWN_KEY = "nbyg-pwa-prompt-shown-at";
+const QUIET_DAYS = 30;
+const SHOW_DELAY_MS = 8000;
+const AUTO_HIDE_MS = 15000;
 
 function isStandalone() {
   return (
@@ -20,12 +22,25 @@ function isStandalone() {
   );
 }
 
-function recentlyDismissed() {
+function recentlyShown() {
   try {
-    const at = Number(localStorage.getItem(DISMISS_KEY) || 0);
-    return Date.now() - at < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+    const at = Math.max(
+      Number(localStorage.getItem(SHOWN_KEY) || 0),
+      // key used by the first version of this card
+      Number(localStorage.getItem("nbyg-pwa-dismissed-at") || 0)
+    );
+    return Date.now() - at < QUIET_DAYS * 24 * 60 * 60 * 1000;
   } catch {
-    return false;
+    // No storage (private mode): don't risk nagging on every page
+    return true;
+  }
+}
+
+function markShown() {
+  try {
+    localStorage.setItem(SHOWN_KEY, String(Date.now()));
+  } catch {
+    /* private mode */
   }
 }
 
@@ -49,7 +64,8 @@ function ShareIcon() {
  * Registers the service worker and shows a glass "install the app" card:
  * - Chrome/Edge/Android: uses the native beforeinstallprompt dialog.
  * - iOS Safari (no native prompt): explains Del → Føj til hjemmeskærm.
- * Hidden when already installed, and for 14 days after "Ikke nu".
+ * Shown at most once per 30 days per device (even if ignored), hides itself after 15 s,
+ * never shown when the site is already installed.
  */
 export default function PwaInstall() {
   const deferred = useRef<BeforeInstallPromptEvent | null>(null);
@@ -60,15 +76,26 @@ export default function PwaInstall() {
       navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
     }
 
-    if (isStandalone() || recentlyDismissed()) return;
+    if (isStandalone() || recentlyShown()) return;
 
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    let scheduled = false;
+
+    const show = (next: "native" | "ios") => {
+      if (recentlyShown()) return;
+      markShown();
+      setMode(next);
+      hideTimer = setTimeout(() => setMode(null), AUTO_HIDE_MS);
+    };
 
     const onPrompt = (e: Event) => {
       e.preventDefault();
       deferred.current = e as BeforeInstallPromptEvent;
-      clearTimeout(timer);
-      timer = setTimeout(() => setMode("native"), SHOW_DELAY_MS);
+      // Chrome can fire this more than once: schedule the card only once
+      if (scheduled) return;
+      scheduled = true;
+      timer = setTimeout(() => show("native"), SHOW_DELAY_MS);
     };
     const onInstalled = () => {
       deferred.current = null;
@@ -79,22 +106,20 @@ export default function PwaInstall() {
     window.addEventListener("appinstalled", onInstalled);
 
     if (isIosSafari()) {
-      timer = setTimeout(() => setMode("ios"), SHOW_DELAY_MS);
+      scheduled = true;
+      timer = setTimeout(() => show("ios"), SHOW_DELAY_MS);
     }
 
     return () => {
       clearTimeout(timer);
+      clearTimeout(hideTimer);
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
     };
   }, []);
 
   const dismiss = () => {
-    try {
-      localStorage.setItem(DISMISS_KEY, String(Date.now()));
-    } catch {
-      /* private mode */
-    }
+    markShown();
     setMode(null);
   };
 
