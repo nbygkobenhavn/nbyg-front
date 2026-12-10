@@ -56,32 +56,30 @@ const TextRevealCardsSliderSection = (
           <TextRevealCardsSlider
             uniqueKey={uniqueKey}
             slides={cards}
-            component={
-              <>
-                {description2 ? (
-                  <motion.p
-                    key={`${uniqueKey}-description`}
-                    initial="hidden"
-                    whileInView="visible"
-                    exit="exit"
-                    viewport={{ once: true, amount: 0.2 }}
-                    variants={fadeInAnimation({ x: 30, scale: 0.95, delay: 0.3 })}
-                    className="lg:max-w-[537px] whitespace-pre-line"
-                  >
-                    {description2}
-                  </motion.p>
-                ) : null}
-                {linkButtonText && linkButtonLink ? (
-                  <Link href={linkButtonLink}>
-                    <MainButton className="h-[58px] sm:w-[323px]">
-                      {linkButtonText}
-                    </MainButton>
-                  </Link>
-                ) : null}
-              </>
-            }
           />
         </motion.div>
+        <div className="mt-6 lg:mt-8 flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-10">
+          {description2 ? (
+            <motion.p
+              key={`${uniqueKey}-description`}
+              initial="hidden"
+              whileInView="visible"
+              exit="exit"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeInAnimation({ x: 30, scale: 0.95, delay: 0.3 })}
+              className="lg:max-w-[537px] whitespace-pre-line"
+            >
+              {description2}
+            </motion.p>
+          ) : null}
+          {linkButtonText && linkButtonLink ? (
+            <Link href={linkButtonLink}>
+              <MainButton className="h-[58px] sm:w-[323px]">
+                {linkButtonText}
+              </MainButton>
+            </Link>
+          ) : null}
+        </div>
       </Container>
     </section>
   );

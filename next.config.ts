@@ -29,6 +29,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Service worker must never be served stale, or PWA updates get stuck
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           {

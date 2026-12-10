@@ -7,6 +7,12 @@ import type { BlogPostPreview } from "@/types/blogPost";
  * сторінка послуги → її статті, /blog → усі статті згруповані за силосом.
  */
 
+/**
+ * Сторінки послуг з борнхольмським контентом: лишаються на сайті й у меню,
+ * але не індексуються і не йдуть у sitemap (гео-ізоляція Копенгагена).
+ */
+export const OFF_GEO_SERVICE_SLUGS = ["renovering-af-sommerhus"];
+
 /** Статті про Борнхольм живуть в окремому силосі (n-byg.dk), не в Копенгагені. */
 export function isOffGeoPost(slug?: string | null): boolean {
   return Boolean(slug && /bornholm/i.test(slug));

@@ -36,7 +36,6 @@ export default function RecommendedPostsSlider({
             slidesPerView: 2,
           },
         }}
-        buttonsPosition="center"
         swiperClassName="recommended-posts-slider"
       >
         {posts.map((post, idx) => (

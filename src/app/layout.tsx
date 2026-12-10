@@ -12,6 +12,8 @@ import { DynamicPage } from "@/types/dynamicPage";
 import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
 import OrganizationSchema from "@/components/shared/OrganizationSchema";
+import PwaInstall from "@/components/shared/pwa/PwaInstall";
+import type { Metadata, Viewport } from "next";
 
 const geistSans = Montserrat({
   variable: "--font-montserrat",
@@ -36,8 +38,22 @@ const findSans = localFont({
 
 const GTM_ID = "GTM-M73H8QJZ";
 
-export async function generateMetadata() {
-  return getDefaultMetadata("/");
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    ...getDefaultMetadata("/"),
+    applicationName: "Nbyg København",
+    appleWebApp: {
+      capable: true,
+      title: "Nbyg",
+      statusBarStyle: "black-translucent",
+    },
+    formatDetection: { telephone: true },
+  };
 }
 
 export default async function RootLayout({
@@ -81,6 +97,7 @@ export default async function RootLayout({
         <Header dynamicPagesList={dynamicPagesList} />
         <main className="flex-1">{children}</main>
         <Footer dynamicPagesList={dynamicPagesList} />
+        <PwaInstall />
       </body>
     </html>
   );

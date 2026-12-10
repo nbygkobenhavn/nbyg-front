@@ -4,9 +4,11 @@ import * as React from "react";
 import Lightbox from "yet-another-react-lightbox";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
+import Captions from "yet-another-react-lightbox/plugins/captions";
 
 import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
+import "yet-another-react-lightbox/plugins/captions.css";
 
 import type { LightboxExternalProps, Slide } from "yet-another-react-lightbox";
 import { acquireDocumentScrollLock } from "./documentScrollLock";
@@ -14,6 +16,8 @@ import { acquireDocumentScrollLock } from "./documentScrollLock";
 export type AppLightboxSlide = {
   src: string;
   alt?: string;
+  /** Optional caption shown over the slide, e.g. "Før" / "Efter" */
+  title?: string;
   width?: number;
   height?: number;
 };
@@ -56,6 +60,7 @@ export default function AppLightbox({
       const base: Slide = {
         src: s.src,
         alt: s.alt,
+        ...(s.title ? { title: s.title } : {}),
       };
       if (s.width != null && s.height != null) {
         return { ...base, width: s.width, height: s.height };
@@ -69,8 +74,11 @@ export default function AppLightbox({
     if (slides.length > 1) {
       list.push(Thumbnails);
     }
+    if (slides.some((s) => s.title)) {
+      list.push(Captions);
+    }
     return list;
-  }, [slides.length]);
+  }, [slides]);
 
   if (slides.length === 0) {
     return null;

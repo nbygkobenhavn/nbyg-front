@@ -11,7 +11,7 @@ import {
 import { useState, useMemo, useRef } from "react";
 import AppLightbox from "@/components/shared/lightbox/AppLightbox";
 import { galleryItemsToLightboxImages } from "@/components/shared/lightbox/galleryItemsToLightboxImages";
-import ShevronIcon from "@/components/shared/icons/ShevronIcon";
+import GlassNavButton from "@/components/shared/swiper/GlassNavButton";
 import * as motion from "motion/react-client";
 import type { Swiper as SwiperType } from "swiper";
 
@@ -146,31 +146,23 @@ export default function GallerySlider({
         {/* Samme placering som oprindelig SwiperWrapper (onSlides): centreret bånd = slide-bredde, ikke hele kolonnen */}
         <div
           data-gallery-preview-nav
-          className="pointer-events-none absolute z-50 top-[calc(50%-27px)] left-[calc(50%-143px)] sm:left-[calc(50%-240.5px)] md:left-[calc(50%-285.5px)] lg:left-[calc(50%-390.5px)] flex w-[286px] sm:w-[481px] md:w-[571px] lg:w-[781px] items-center justify-between sm:gap-3"
+          className="pointer-events-none absolute z-50 top-1/2 -translate-y-1/2 left-[calc(50%-143px)] sm:left-[calc(50%-240.5px)] md:left-[calc(50%-285.5px)] lg:left-[calc(50%-390.5px)] flex w-[286px] sm:w-[481px] md:w-[571px] lg:w-[781px] items-center justify-between sm:gap-3"
           aria-hidden="false"
         >
-          <button
-            type="button"
-            className="pointer-events-auto flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white bg-white text-black shadow-[0_2px_12px_rgba(0,0,0,0.35)] transition duration-300 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:size-[54px]"
-            aria-label="Forrige slide"
+          <GlassNavButton
+            direction="prev"
             onClick={(e) => {
               e.stopPropagation();
               swiperRef.current?.slidePrev();
             }}
-          >
-            <ShevronIcon className="size-6 -rotate-90 text-black sm:size-7" />
-          </button>
-          <button
-            type="button"
-            className="pointer-events-auto flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white bg-white text-black shadow-[0_2px_12px_rgba(0,0,0,0.35)] transition duration-300 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:size-[54px]"
-            aria-label="Næste slide"
+          />
+          <GlassNavButton
+            direction="next"
             onClick={(e) => {
               e.stopPropagation();
               swiperRef.current?.slideNext();
             }}
-          >
-            <ShevronIcon className="size-6 rotate-90 text-black sm:size-7" />
-          </button>
+          />
         </div>
       </motion.div>
 

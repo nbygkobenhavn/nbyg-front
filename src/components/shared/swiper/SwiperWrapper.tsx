@@ -7,6 +7,7 @@ import {
   ReactNode,
   useRef,
   useLayoutEffect,
+  useEffect,
   useState,
   type MouseEvent,
 } from "react";
@@ -15,7 +16,7 @@ import { Swiper } from "swiper/react";
 import { SwiperOptions } from "swiper/types";
 import type { Swiper as SwiperType } from "swiper";
 import type { SwiperModule } from "swiper/types";
-import ShevronIcon from "../icons/ShevronIcon";
+import GlassNavButton from "./GlassNavButton";
 import { twMerge } from "tailwind-merge";
 
 interface SwiperWrapperProps {
@@ -24,11 +25,12 @@ interface SwiperWrapperProps {
   swiperClassName: string;
   loop?: boolean;
   uniqueKey?: string;
-  buttonsPosition?: "right" | "center" | "onSlides";
   component?: ReactNode;
   additionalModules?: SwiperModule[];
   additionalOptions?: Partial<SwiperOptions>;
   showNavigation?: boolean;
+  /** Slider sits in a w-screen wrapper that starts at the container edge: keep the right arrow inside the viewport */
+  fullBleed?: boolean;
   buttonsClassName?: string;
   showCoverflowEffect?: boolean;
   centeredSlides?: boolean;
@@ -36,23 +38,17 @@ interface SwiperWrapperProps {
   onSlideChange?: (swiper: SwiperType) => void;
 }
 
-const buttonsPositionClass = {
-  right: "sm:justify-end sm:ml-auto",
-  center: "sm:justify-center",
-  onSlides: "w-full justify-between",
-};
-
 export default function SwiperWrapper({
   children,
   breakpoints,
   swiperClassName,
   loop = false,
-  buttonsPosition = "right",
   uniqueKey,
   component,
   additionalModules = [],
   additionalOptions = {},
   showNavigation = true,
+  fullBleed = false,
   buttonsClassName,
   showCoverflowEffect = false,
   centeredSlides = false,
@@ -65,6 +61,44 @@ export default function SwiperWrapper({
   const navigationSetupRef = useRef(false);
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [fullBleedRight, setFullBleedRight] = useState<number | null>(null);
+
+  // w-screen sliders start at the container edge and run past the viewport:
+  // mirror the left offset on the right so the next-arrow stays on screen.
+  useEffect(() => {
+    if (!fullBleed || !showNavigation) return;
+    const measure = () => {
+      const el = frameRef.current;
+      if (!el) return;
+      // Undo the reveal animation's centred scale: layout width is offsetWidth
+      const rect = el.getBoundingClientRect();
+      const left = rect.left + (rect.width - el.offsetWidth) / 2;
+      const overflow = Math.max(
+        0,
+        left + el.offsetWidth - document.documentElement.clientWidth
+      );
+      const gap = window.innerWidth >= 1024 ? 16 : window.innerWidth >= 640 ? 12 : 8;
+      setFullBleedRight(overflow + gap);
+    };
+    const frame = requestAnimationFrame(measure);
+    // Re-measure once the slider's reveal animation has settled
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        clearTimeout(settle);
+        settle = setTimeout(measure, 1600);
+      }
+    });
+    if (frameRef.current) io.observe(frameRef.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(settle);
+      io.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [fullBleed, showNavigation]);
 
   // Функція для налаштування навігації
   const setupNavigation = (swiperInstance: SwiperType) => {
@@ -118,92 +152,81 @@ export default function SwiperWrapper({
 
   return (
     <>
-      <Swiper
-        key={`${uniqueKey}-swiper`}
-        onSwiper={(swiper) => {
-          swiperInstanceRef.current = swiper;
-          navigationSetupRef.current = false;
-          onSwiper?.(swiper);
-        }}
-        onSlideChange={(swiper) => {
-          setIsBeginning(swiper.isBeginning);
-          setIsEnd(swiper.isEnd);
-          onSlideChange?.(swiper);
-        }}
-        centeredSlides={centeredSlides}
-        breakpoints={breakpoints}
-        navigation={
-          showNavigation
-            ? {
-                prevEl: ".custom-prev",
-                nextEl: ".custom-next",
-              }
-            : false
-        }
-        loop={loop}
-        speed={1000}
-        coverflowEffect={
-          showCoverflowEffect
-            ? {
-                rotate: 0,
-                depth: 100,
-                stretch: 0,
-                modifier: 1,
-                slideShadows: false,
-              }
-            : {}
-        }
-        effect={showCoverflowEffect ? "coverflow" : ""}
-        modules={[
-          ...(showNavigation ? [Navigation] : []),
-          ...(showCoverflowEffect ? [EffectCoverflow] : []),
-          ...additionalModules,
-        ]}
-        className={swiperClassName}
-        {...additionalOptions}
-      >
-        {children}
-      </Swiper>
-      {showNavigation && (
-        <div
-          key={`${uniqueKey}-buttons`}
-          className={twMerge(
-            `flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-10 mb-0.5`,
-            buttonsClassName
-          )}
+      <div ref={frameRef} className="relative w-full min-w-0">
+        <Swiper
+          key={`${uniqueKey}-swiper`}
+          onSwiper={(swiper) => {
+            swiperInstanceRef.current = swiper;
+            navigationSetupRef.current = false;
+            onSwiper?.(swiper);
+          }}
+          onSlideChange={(swiper) => {
+            setIsBeginning(swiper.isBeginning);
+            setIsEnd(swiper.isEnd);
+            onSlideChange?.(swiper);
+          }}
+          centeredSlides={centeredSlides}
+          breakpoints={breakpoints}
+          navigation={
+            showNavigation
+              ? {
+                  prevEl: ".custom-prev",
+                  nextEl: ".custom-next",
+                }
+              : false
+          }
+          loop={loop}
+          speed={1000}
+          coverflowEffect={
+            showCoverflowEffect
+              ? {
+                  rotate: 0,
+                  depth: 100,
+                  stretch: 0,
+                  modifier: 1,
+                  slideShadows: false,
+                }
+              : {}
+          }
+          effect={showCoverflowEffect ? "coverflow" : ""}
+          modules={[
+            ...(showNavigation ? [Navigation] : []),
+            ...(showCoverflowEffect ? [EffectCoverflow] : []),
+            ...additionalModules,
+          ]}
+          className={swiperClassName}
+          {...additionalOptions}
         >
-          {component}
+          {children}
+        </Swiper>
+        {showNavigation && (
+          /* Arrows float on the slider edges (like the Galleri slider) instead of taking a row below it */
           <div
-            className={`flex justify-between sm:gap-3 items-center pointer-events-none ${buttonsPositionClass[buttonsPosition]}`}
+            key={`${uniqueKey}-buttons`}
+            style={fullBleedRight != null ? { right: fullBleedRight } : undefined}
+            className={twMerge(
+              "pointer-events-none absolute inset-y-0 left-2 right-2 sm:left-3 sm:right-3 lg:left-4 lg:right-4 z-20 flex items-center justify-between",
+              buttonsClassName
+            )}
           >
-            <button
-              type="button"
+            <GlassNavButton
               ref={prevRef}
+              direction="prev"
               disabled={isBeginning && !loop}
-              aria-label="Forrige slide"
-              className="custom-prev relative z-[100] group enabled:cursor-pointer size-[54px] bg-white border border-white rounded-full flex items-center justify-center pointer-events-auto
-             transition duration-300 xl:enabled:hover:opacity-70 disabled:bg-transparent"
+              className="custom-prev"
               onClick={handlePrevClick}
-            >
-              <ShevronIcon className="relative z-[100] -rotate-90 group-enabled:text-black group-disabled:text-white mr-1 pointer-events-auto" />
-            </button>
-            <button
-              type="button"
+            />
+            <GlassNavButton
               ref={nextRef}
+              direction="next"
               disabled={isEnd && !loop}
-              aria-label="Næste slide"
-              className="custom-next group enabled:cursor-pointer size-[54px] bg-white border border-white rounded-full flex items-center justify-center pointer-events-auto z-[100] transition 
-          duration-300 xl:enabled:hover:opacity-85 disabled:bg-transparent"
+              className="custom-next"
               onClick={handleNextClick}
-            >
-              <ShevronIcon className="rotate-90 group-enabled:text-black group-disabled:text-white ml-1 pointer-events-auto" />
-            </button>
+            />
           </div>
-        </div>
-      )}
-      {!showNavigation && component && (
-        <div key={`${uniqueKey}-component`}>{component}</div>
-      )}
+        )}
+      </div>
+      {component && <div key={`${uniqueKey}-component`}>{component}</div>}
     </>
   );
 }
