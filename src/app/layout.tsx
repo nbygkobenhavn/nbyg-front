@@ -59,6 +59,13 @@ export default async function RootLayout({
           src="https://cdn-cookieyes.com/client_data/17e4795a8aff15e288f360abc85aef25/script.js"
         />
         <OrganizationRatingSchema />
+        {/* Без JS анімовані блоки лишались з opacity:0 — показуємо їх одразу */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<style>[style*="opacity:0"]{opacity:1!important;transform:none!important}</style>',
+          }}
+        />
       </head>
 
       <body

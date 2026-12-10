@@ -24,16 +24,22 @@ export default function FormButton({
     faq,
 }: FormButtonProps) {
     const [isModalShown, setIsModalShown] = useState(false);
-    const [isMounted, setIsMounted] = useState(false);
+    // Форма монтується лише після першого кліку: інакше повна форма
+    // (H2 «Kontakt os», H3, ~250 країн) дублювалась у HTML біля кожної кнопки.
+    const [isFormMounted, setIsFormMounted] = useState(false);
 
     useEffect(() => {
-        setTimeout(() => {
-            setIsMounted(true);
-        }, 0);
-    }, []);
+        if (!isFormMounted) return;
+        const frame = requestAnimationFrame(() => setIsModalShown(true));
+        return () => cancelAnimationFrame(frame);
+    }, [isFormMounted]);
 
     const handleClick = () => {
-        setIsModalShown(true);
+        if (isFormMounted) {
+            setIsModalShown(true);
+        } else {
+            setIsFormMounted(true);
+        }
     };
 
     const handleButtonClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -70,7 +76,7 @@ export default function FormButton({
             ) : (
                 buttonElement
             )}
-            {faq && isMounted ? createPortal(
+            {!isFormMounted ? null : faq ? createPortal(
                 <ModalContactForm
                     isModalShown={isModalShown}
                     setIsModalShown={setIsModalShown}
