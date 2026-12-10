@@ -1,5 +1,5 @@
-const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://xn--nbygkbenhavn-zjb.dk";
+import JsonLd from "./JsonLd";
+import { ORGANIZATION_ID } from "@/utils/schema/constants";
 
 interface ArticleSchemaProps {
   headline: string;
@@ -9,6 +9,10 @@ interface ArticleSchemaProps {
   imageUrl?: string;
 }
 
+/**
+ * Article для статей блогу. author/publisher — посилання на єдину сутність
+ * #organization (назва, логотип і контакти беруться звідти).
+ */
 export default function ArticleSchema({
   headline,
   url,
@@ -21,21 +25,12 @@ export default function ArticleSchema({
     "@type": "Article",
     headline,
     url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    inLanguage: "da-DK",
     datePublished,
     dateModified: dateModified ?? datePublished,
-    author: {
-      "@type": "Organization",
-      name: "Nbyg København",
-      url: `${BASE_URL}/om-os`,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Nbyg København",
-      logo: {
-        "@type": "ImageObject",
-        url: `${BASE_URL}/images/header/logo.jpg`,
-      },
-    },
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
     ...(imageUrl && {
       image: {
         "@type": "ImageObject",
@@ -44,10 +39,5 @@ export default function ArticleSchema({
     }),
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
+  return <JsonLd data={schema} />;
 }

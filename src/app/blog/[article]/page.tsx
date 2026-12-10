@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Hero from "@/components/articlePage/hero/Hero";
 import { BLOG_POST_BY_SLUG_QUERY, ALL_BLOG_POSTS_QUERY } from "@/lib/queries";
 import { BlogPost, BlogPostPreview } from "@/types/blogPost";
@@ -49,7 +50,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     await fetchSanityData<BlogPostPreview[]>(ALL_BLOG_POSTS_QUERY);
 
   if (!currentArticle) {
-    return null;
+    notFound();
   }
 
   const { heroTitle, slug } = currentArticle;

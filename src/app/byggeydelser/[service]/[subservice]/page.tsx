@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { Suspense, type ComponentType } from "react";
 import HeroSection from "@/components/shared/sections/heroSection/HeroSection";
 import CtaSection from "@/components/shared/sections/ctaSection/CtaSection";
@@ -74,7 +75,7 @@ export default async function SubservicePage({ params }: SubservicePageProps) {
   );
 
   if (!currentSubservice) {
-    return null;
+    notFound();
   }
 
   const { title, slug, parent } = currentSubservice;
@@ -103,7 +104,10 @@ export default async function SubservicePage({ params }: SubservicePageProps) {
   return (
     <>
       <SchemaJson schemaJson={schemaJson} />
-      <ServiceSchema title={title} />
+      <ServiceSchema
+        title={title}
+        url={getCanonicalUrl(`/byggeydelser/${parent?.slug}/${slug}`)}
+      />
       {currentSubservice._createdAt && (
         <WebPageSchema
           title={title}

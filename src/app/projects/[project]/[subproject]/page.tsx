@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { Suspense, type ComponentType } from "react";
 import HeroSection from "@/components/shared/sections/heroSection/HeroSection";
 import CtaSection from "@/components/shared/sections/ctaSection/CtaSection";
@@ -73,7 +74,7 @@ export default async function SubprojectPage({ params }: SubprojectPageProps) {
   );
 
   if (!currentSubproject) {
-    return null;
+    notFound();
   }
 
   const { title, slug, parent } = currentSubproject;

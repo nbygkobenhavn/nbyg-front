@@ -1,15 +1,18 @@
+import JsonLd from "./JsonLd";
+import { ORGANIZATION_ID } from "@/utils/schema/constants";
+
 /**
  * Глобальний AggregateRating для організації (задача SEO №8a).
  *
  * Це вузол-збагачення: він посилається за @id на сутність #organization,
- * визначену в defaultSchema/Sanity, і додає до неї рейтинг. Рендериться в
- * layout, тому присутній глобально на всіх сторінках (включно з головною),
- * незалежно від того, чи сторінка використовує дефолтну чи Sanity-схему.
+ * визначену в defaultSchema/Sanity, і додає до неї рейтинг. @type має
+ * збігатися з типом основної сутності, інакше Google бачить дві різні
+ * сутності з одним @id.
  */
 const schema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://xn--nbygkbenhavn-zjb.dk/#organization",
+  "@type": ["GeneralContractor", "RoofingContractor"],
+  "@id": ORGANIZATION_ID,
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5.0",
@@ -19,10 +22,5 @@ const schema = {
 };
 
 export default function OrganizationRatingSchema() {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
+  return <JsonLd data={schema} />;
 }

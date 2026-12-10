@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { Suspense, type ComponentType } from "react";
 import HeroSection from "@/components/shared/sections/heroSection/HeroSection";
 import CtaSection from "@/components/shared/sections/ctaSection/CtaSection";
@@ -71,7 +72,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   });
 
   if (!currentService) {
-    return null;
+    notFound();
   }
 
   const { title, slug } = currentService;
@@ -96,7 +97,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
   return (
     <>
       <SchemaJson schemaJson={schemaJson} />
-      <ServiceSchema title={title} />
+      <ServiceSchema
+        title={title}
+        url={getCanonicalUrl(`/byggeydelser/${slug}`)}
+      />
       {currentService._createdAt && (
         <WebPageSchema
           title={title}
