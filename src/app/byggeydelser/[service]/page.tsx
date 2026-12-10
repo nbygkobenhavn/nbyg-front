@@ -28,6 +28,7 @@ import WebPageSchema from "@/components/shared/WebPageSchema";
 import ServiceSchema from "@/components/shared/ServiceSchema";
 import { getDynamicPageSchemaJson } from "@/utils/getDynamicPageSchemaJson";
 import { getCanonicalUrl } from "@/utils/getCanonicalUrl";
+import { OFF_GEO_SERVICE_SLUGS } from "@/utils/blogSilo";
 
 interface ServicePageProps {
   params: Promise<{ service: string }>;
@@ -38,7 +39,7 @@ export async function generateMetadata({
 }: ServicePageProps): Promise<Metadata> {
   const { service } = await params;
 
-  return getDynamicPageMetadata({
+  const metadata = await getDynamicPageMetadata({
     query: PAGE_BY_SLUG_QUERY,
     queryParams: {
       slug: service,
@@ -46,6 +47,10 @@ export async function generateMetadata({
     },
     path: `/byggeydelser/${service}`,
   });
+
+  return OFF_GEO_SERVICE_SLUGS.includes(service)
+    ? { ...metadata, robots: { index: false, follow: true } }
+    : metadata;
 }
 
 const sectionComponentMap: Partial<
