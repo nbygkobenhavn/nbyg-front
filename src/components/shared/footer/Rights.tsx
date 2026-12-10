@@ -30,7 +30,7 @@ export default function Rights() {
                         <li key={link.href}>
                             <Link
                                 href={link.href}
-                                className="text-[12px] leading-[150%] text-white/70 underline-offset-4 transition-colors duration-300 xl:hover:text-white xl:hover:underline"
+                                className="text-[12px] leading-[150%] text-white/70 transition-colors duration-300 hover:text-beige"
                             >
                                 {link.label}
                             </Link>
@@ -44,9 +44,9 @@ export default function Rights() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Created by WebBond Agency"
-                className="flex items-center gap-3 shrink-0 xl:hover:opacity-90 transition-opacity duration-300"
+                className="group flex items-center gap-3 shrink-0"
             >
-                <span className="text-[12px] leading-[125%] uppercase font-medium tracking-[0.06em] text-grey">
+                <span className="text-[12px] leading-[125%] uppercase font-medium tracking-[0.06em] text-grey transition-colors duration-300 group-hover:text-beige">
                     Created by
                 </span>
                 <Image
@@ -61,7 +61,7 @@ export default function Rights() {
                     alt="WebBond Agency"
                     width={240}
                     height={28}
-                    className="h-[18px] lg:h-[22px] w-auto"
+                    className="h-[18px] lg:h-[22px] w-auto transition-[filter] duration-300 group-hover:[filter:brightness(0)_saturate(100%)_invert(83%)_sepia(32%)_saturate(1000%)_hue-rotate(320deg)_brightness(103%)]"
                 />
             </a>
         </motion.div>

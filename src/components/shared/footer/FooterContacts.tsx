@@ -10,7 +10,7 @@ import { contactsPhoneRegex } from "@/regex/regex";
 const labelClass =
     "block text-[11px] uppercase tracking-[0.12em] text-white/45 mb-1";
 const valueLinkClass =
-    "text-[14px] lg:text-[15px] leading-[140%] text-white transition-colors duration-300 xl:hover:text-beige";
+    "text-[14px] lg:text-[15px] leading-[140%] text-white transition-colors duration-300 hover:text-beige";
 
 /** Company details as a tidy list: clickable phone, e-mail and address. */
 export default function FooterContacts() {

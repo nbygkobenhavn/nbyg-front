@@ -97,7 +97,7 @@ export default function FooterNav({ dynamicPagesList }: FooterNavProps) {
                             <li key={link.href}>
                                 <Link
                                     href={link.href}
-                                    className="text-[13px] lg:text-[14px] leading-[140%] text-white/80 transition-colors duration-300 xl:hover:text-white"
+                                    className="text-[13px] lg:text-[14px] leading-[140%] text-white/80 transition-colors duration-300 hover:text-beige"
                                 >
                                     {link.label}
                                 </Link>

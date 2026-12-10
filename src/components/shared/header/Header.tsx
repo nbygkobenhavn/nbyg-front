@@ -13,6 +13,7 @@ import { BurgerMenuButton } from "./burgerMenu/BurgerMenuButton";
 import { useState } from "react";
 import { useMotionValueEvent } from "framer-motion";
 import BurgerMenu from "./burgerMenu/BurgerMenu";
+import SiteSearch from "../siteSearch/SiteSearch";
 
 interface HeaderProps {
     dynamicPagesList: DynamicPage[];
@@ -55,14 +56,17 @@ export default function Header({ dynamicPagesList }: HeaderProps) {
                     </Link>
                     <div className="flex items-center xl:gap-21 space-between gap-3 lg:gap-[16px]">
                         <Navigation dynamicPagesList={dynamicPagesList} />
-                        <Link href="/kontakt-os" className="hidden lg:block">
-                            <MainButton
-                                className="hidden lg:flex w-[150px] xl:w-[217px] h-12"
-                                variant="outline"
-                            >
-                                Kontakt os
-                            </MainButton>
-                        </Link>
+                        <div className="flex items-center gap-3">
+                            <SiteSearch dynamicPagesList={dynamicPagesList} />
+                            <Link href="/kontakt-os" className="hidden lg:block">
+                                <MainButton
+                                    className="hidden lg:flex w-[150px] xl:w-[217px] h-12"
+                                    variant="outline"
+                                >
+                                    Kontakt os
+                                </MainButton>
+                            </Link>
+                        </div>
                         <a
                             href={`tel:${CONTACT_PHONE}`}
                             target="_blank"
