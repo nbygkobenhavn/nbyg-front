@@ -32,43 +32,52 @@ export default function TableList({ columns, uniqueKey }: TableListProps) {
         } as React.CSSProperties
       }
     >
-      {/* Заголовки колонок */}
-      {columns.map(({ title }, idx) => (
-        <h3
-          key={`header-${idx}`}
-          className="py-4 lg:py-5 text-[12px] lg:text-[16px] font-medium leading-[167%] lg:leading-[125%] border-b-[0.5px] border-white/10 text-center"
-          style={{
-            borderRight:
-              idx < columns.length - 1
-                ? "0.5px solid rgba(255, 255, 255, 0.1)"
-                : "none",
-          }}
-        >
-          {title}
-        </h3>
-      ))}
-
-      {/* Рядки зі значеннями */}
-      {Array.from({ length: maxRows }).map((_, rowIdx) =>
-        columns.map(({ values }, colIdx) => (
-          <div
-            key={`cell-${rowIdx}-${colIdx}`}
-            className="py-4 lg:py-5 px-5 text-[12px] lg:text-[16px] font-light leading-[167%] lg:leading-[125%] text-center flex items-center justify-center"
-            style={{
-              borderRight:
-                colIdx < columns.length - 1
-                  ? "0.5px solid rgba(255, 255, 255, 0.1)"
-                  : "none",
-              borderBottom:
-                rowIdx < maxRows - 1
-                  ? "0.5px solid rgba(255, 255, 255, 0.1)"
-                  : "none",
-            }}
-          >
-            {values?.[rowIdx] || ""}
-          </div>
-        ))
-      )}
+      {/* Real HTML table (crawlers / AI read <table>); display:contents keeps the CSS grid layout */}
+      <table className="contents">
+        <thead className="contents">
+          <tr className="contents">
+            {columns.map(({ title }, idx) => (
+              <th
+                key={`header-${idx}`}
+                scope="col"
+                className="py-4 lg:py-5 text-[12px] lg:text-[16px] font-medium leading-[167%] lg:leading-[125%] border-b-[0.5px] border-white/10 text-center"
+                style={{
+                  borderRight:
+                    idx < columns.length - 1
+                      ? "0.5px solid rgba(255, 255, 255, 0.1)"
+                      : "none",
+                }}
+              >
+                {title}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="contents">
+          {Array.from({ length: maxRows }).map((_, rowIdx) => (
+            <tr key={`row-${rowIdx}`} className="contents">
+              {columns.map(({ values }, colIdx) => (
+                <td
+                  key={`cell-${rowIdx}-${colIdx}`}
+                  className="py-4 lg:py-5 px-5 text-[12px] lg:text-[16px] font-light leading-[167%] lg:leading-[125%] text-center flex items-center justify-center"
+                  style={{
+                    borderRight:
+                      colIdx < columns.length - 1
+                        ? "0.5px solid rgba(255, 255, 255, 0.1)"
+                        : "none",
+                    borderBottom:
+                      rowIdx < maxRows - 1
+                        ? "0.5px solid rgba(255, 255, 255, 0.1)"
+                        : "none",
+                  }}
+                >
+                  {values?.[rowIdx] || ""}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </motion.div>
   );
 }

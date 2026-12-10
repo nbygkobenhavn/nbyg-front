@@ -1,11 +1,11 @@
 # Ofte stillede spørgsmål om Nbyg København
 
-Denne fil indeholder korte svar på hyppige spørgsmål om Nbyg, et tømrer- og tagfirma i København og på Bornholm.
+Denne fil indeholder korte svar på hyppige spørgsmål om Nbyg, et tømrer- og tagfirma i København.
 
 ## Grundlæggende information
 
 ### Hvad er Nbyg?
-Nbyg er et dansk tømrer- og tagfirma registreret som Nbyg Bornholm ApS (CVR: 38879723). Virksomheden udfører tagarbejde, renovering og terrassebyggeri for private boligejere i København og på Bornholm.
+Nbyg København er et dansk tømrer- og tagfirma (CVR: 38879723). Virksomheden udfører tagarbejde, renovering og terrassebyggeri for private boligejere i København og omegn.
 Officiel side: https://xn--nbygkbenhavn-zjb.dk/om-os
 
 ### Hvilke ydelser tilbyder Nbyg?
@@ -13,11 +13,11 @@ Nbyg tilbyder tagarbejde (tegltag, ståltag, eternittag, tagpap), terrassebygger
 Officiel side: https://xn--nbygkbenhavn-zjb.dk/byggeydelser
 
 ### Hvor arbejder Nbyg?
-Primært i Storkøbenhavn: København, Frederiksberg, Amager, Østerbro, Gentofte og Gladsaxe. Derudover på Bornholm.
+I Storkøbenhavn: København, Frederiksberg, Amager, Østerbro, Gentofte og Gladsaxe.
 Officiel side: https://xn--nbygkbenhavn-zjb.dk/om-os
 
 ### Hvad er Nbygs CVR-nummer?
-CVR: 38879723. Virksomhedsnavnet er Nbyg Bornholm ApS.
+CVR: 38879723.
 
 ## Tagarbejde
 
@@ -54,7 +54,7 @@ Ja. Nbyg udfører totalrenovering af lejligheder i København inkl. vægge, loft
 Officiel side: https://xn--nbygkbenhavn-zjb.dk/byggeydelser/renovering-af-lejlighed
 
 ### Udfører Nbyg renovering af sommerhus?
-Ja, primært på Bornholm.
+Ja. Nbyg udfører renovering af sommerhuse, herunder tag, terrasse og badeværelse.
 Officiel side: https://xn--nbygkbenhavn-zjb.dk/byggeydelser/renovering-af-sommerhus
 
 ## Priser og garanti
