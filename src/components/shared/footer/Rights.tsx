@@ -1,4 +1,4 @@
-import { CODE_SITE_URL, WEB_BOND_URL } from "@/constants/constants";
+import { WEB_BOND_URL } from "@/constants/constants";
 import Image from "next/image";
 import DecorativeEllipsis from "../decorativeEllipsis/DecorativeEllipsis";
 import * as motion from "motion/react-client";
@@ -24,60 +24,36 @@ export default function Rights() {
                 staggerDelay={0.1}
                 className="hidden lg:flex"
             />
-            <motion.div
+            <motion.a
                 variants={fadeInAnimation({ delay: 1.1 })}
                 initial="hidden"
                 whileInView="visible"
                 exit="exit"
                 viewport={{ once: true, amount: 0.1 }}
-                className="flex flex-col md:flex-row items-center"
+                href={WEB_BOND_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Created by WebBond Agency"
+                className="group flex items-center gap-3 xl:hover:opacity-90 transition-opacity duration-300"
             >
-                <p className="text-[12px] leading-[125%] uppercase font-medium mb-3 md:mb-0 md:mr-6">
+                <span className="text-[12px] leading-[125%] uppercase font-medium tracking-[0.06em] text-grey">
                     Created by
-                </p>
-                <div className="flex items-center flex-col md:items-start">
-                    <motion.div
-                        variants={fadeInAnimation({ delay: 1.2 })}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.1 }}
-                    >
-                        <a
-                            href={WEB_BOND_URL}
-                            target="_blank"
-                            rel="noopener noreferrer nofollow"
-                            className="py-1 xl:hover:opacity-80 transition-opacity duration-300 inline-block"
-                        >
-                            <Image
-                                src="/images/footer/WebBondLogo.webp"
-                                alt="WebBond"
-                                width={96}
-                                height={32}
-                            />
-                        </a>
-                    </motion.div>
-                    <motion.div
-                        variants={fadeInAnimation({ delay: 1.3 })}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.1 }}
-                    >
-                        <a
-                            href={CODE_SITE_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="xl:hover:opacity-80 transition-opacity duration-300 inline-block"
-                        >
-                            <Image
-                                src="/images/footer/CodeSiteLogo.svg"
-                                alt="CodeSite"
-                                width={126}
-                                height={24}
-                            />
-                        </a>
-                    </motion.div>
-                </div>
-            </motion.div>
+                </span>
+                <Image
+                    src="/images/footer/webbond-planet.webp"
+                    alt=""
+                    width={80}
+                    height={80}
+                    className="size-7 lg:size-8 animate-[spin_12s_linear_infinite] motion-reduce:animate-none drop-shadow-[0_0_8px_rgba(255,0,0,0.35)]"
+                />
+                <Image
+                    src="/images/footer/webbond-logo-white.webp"
+                    alt="WebBond Agency"
+                    width={240}
+                    height={28}
+                    className="h-[18px] lg:h-[22px] w-auto"
+                />
+            </motion.a>
         </div>
     );
 }

@@ -480,7 +480,21 @@ export const BLOG_POST_BY_SLUG_QUERY = `*[
         _key,
         _type,
         href,
-        blank
+        blank,
+        style
+      },
+      _type == "internalLink" => {
+        _key,
+        _type,
+        style,
+        "href": select(
+          reference->_type == "blogPost" => "/blog/" + reference->slug.current,
+          reference->_type == "projectPage" && defined(reference->parent->slug.current) => "/projects/" + reference->parent->slug.current + "/" + reference->slug.current,
+          reference->_type == "projectPage" => "/projects/" + reference->slug.current,
+          reference->_type == "page" && defined(reference->parent->slug.current) => "/byggeydelser/" + reference->parent->slug.current + "/" + reference->slug.current,
+          reference->_type == "page" => "/byggeydelser/" + reference->slug.current,
+          null
+        ) + select(defined(anchor) && anchor != "" => "#" + anchor, "")
       }
     }
   },

@@ -3,17 +3,58 @@ import SectionTitle from "@/components/shared/titles/SectionTitle";
 import { SanityImage } from "@/components/shared/SanityImage";
 import { urlFor } from "@/lib/sanity/image";
 import Link from "next/link";
-import MainButton from "@/components/shared/buttons/MainButton";
 import type {
   BlogPostContentGallerySection,
   BlogPostContentImage,
   BlogPostContentTable,
+  BlogPostLinkMarkDef,
 } from "@/types/blogPost";
 import type { SanityImage as SanityImageType } from "@/types/page";
 import GallerySlider from "@/components/shared/sections/gallerySection/GallerySlider";
 import React from "react";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
+
+function BlogContentLink({
+  value,
+  children,
+}: {
+  value?: BlogPostLinkMarkDef;
+  children: React.ReactNode;
+}) {
+  const href = value?.href;
+  // Посилання на видалену/неопубліковану сторінку: показуємо просто текст
+  if (!href) return <>{children}</>;
+
+  const isExternal = /^https?:\/\//i.test(href);
+  const blank = value?.blank || false;
+  const rel = blank || isExternal ? "noopener noreferrer" : undefined;
+  const target = blank ? "_blank" : undefined;
+
+  if (value?.style === "button") {
+    return (
+      <Link
+        href={href}
+        target={target}
+        rel={rel}
+        className="inline-flex items-center justify-center min-w-[235px] h-12 px-8 mb-8 rounded-full border border-white text-white text-[14px] font-normal leading-[143%] no-underline transition duration-300 active:scale-[98%] xl:hover:bg-white/10"
+      >
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <Link
+      href={href}
+      target={target}
+      rel={rel}
+      className="text-beige underline decoration-beige/50 underline-offset-4 decoration-1 transition-colors duration-300 xl:hover:text-white xl:hover:decoration-white"
+    >
+      {children}
+    </Link>
+  );
+}
 
 const BLOG_CONTENT_IMAGE_SIZES =
   "(max-width: 1024px) 100vw, min(896px, calc(100vw - 8rem))";
@@ -152,23 +193,12 @@ export const getBlogPortableTextComponents = (
       <strong className="font-medium">{children}</strong>
     ),
     em: ({ children }) => <em className="italic">{children}</em>,
-    link: ({ value, children }) => {
-      const href = value?.href || "#";
-      const blank = value?.blank || false;
-
-      return (
-        <Link
-          href={href}
-          target={blank ? "_blank" : undefined}
-          rel={blank ? "noopener noreferrer" : undefined}
-          className="inline-block min-w-[235px] mb-8"
-        >
-          <MainButton variant="outline" className="h-12 px-8">
-            {children}
-          </MainButton>
-        </Link>
-      );
-    },
+    link: ({ value, children }) => (
+      <BlogContentLink value={value}>{children}</BlogContentLink>
+    ),
+    internalLink: ({ value, children }) => (
+      <BlogContentLink value={value}>{children}</BlogContentLink>
+    ),
   },
   types: {
     image: ({ value }: { value: BlogPostContentImage }) => {
