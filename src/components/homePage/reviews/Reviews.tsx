@@ -38,13 +38,13 @@ export default function Reviews() {
                         whileInView="visible"
                         exit="exit"
                         viewport={{ once: true, amount: 0.1 }}
-                        className="relative hidden md:block h-[156px] w-[46.12%] rounded-[8px] overflow-hidden"
+                        className="relative hidden md:block h-[156px] lg:h-[220px] xl:h-[260px] w-[46.12%] rounded-[8px] overflow-hidden"
                     >
                         <Image
-                            src="/images/homePage/reviews/reviewImage.webp"
-                            alt="Reviews"
+                            src="/images/homePage/reviews/review-terrasse.webp"
+                            alt="Ny træterrasse ved hus bygget af Nbyg"
                             fill
-                            className="object-cover object-[center_23%]"
+                            className="object-cover object-[center_32%]"
                         />
                     </motion.div>
                 </div>
@@ -58,10 +58,10 @@ export default function Reviews() {
                     className="md:hidden relative mt-[54px] w-full h-auto aspect-328/156 rounded-[8px] overflow-hidden"
                 >
                     <Image
-                        src="/images/homePage/reviews/reviewImage.webp"
-                        alt="Reviews"
+                        src="/images/homePage/reviews/review-terrasse.webp"
+                        alt="Ny træterrasse ved hus bygget af Nbyg"
                         fill
-                        className="object-cover object-top"
+                        className="object-cover object-[center_32%]"
                     />
                 </motion.div>
             </Container>

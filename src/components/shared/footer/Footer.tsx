@@ -1,6 +1,6 @@
-import Link from "next/link";
 import Container from "../container/Container";
 import SocialsGroup from "./SocialsGroup";
+import FooterContacts from "./FooterContacts";
 import Rights from "./Rights";
 import FooterWordmark from "./FooterWordmark";
 import FooterNav from "./FooterNav";
@@ -22,17 +22,12 @@ export default function Footer({ dynamicPagesList }: FooterProps) {
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.1 }}
-                        className="col-span-2 lg:col-span-1 flex flex-col items-start gap-6"
+                        className="col-span-2 lg:col-span-1 flex flex-col items-start gap-7"
                     >
-                        <p className="font-find-sans-pro text-[20px] lg:text-[24px] leading-[120%] uppercase max-w-[320px]">
-                            Tømrer og byggefirma i København
+                        <p className="font-find-sans-pro text-[14px] lg:text-[16px] leading-[120%] uppercase">
+                            Nbyg Bornholm A<span className="lowercase">p</span>S
                         </p>
-                        <Link
-                            href="/kontakt-os"
-                            className="inline-flex items-center justify-center h-12 px-8 rounded-full border border-white text-[14px] transition-colors duration-300 xl:hover:bg-white/10"
-                        >
-                            Få et uforpligtende tilbud
-                        </Link>
+                        <FooterContacts />
                         <SocialsGroup className="-ml-1.5" />
                     </motion.div>
 
