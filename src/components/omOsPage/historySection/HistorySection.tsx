@@ -28,7 +28,7 @@ export default function HistorySection() {
           >
             <Image
               src="/images/omOsPage/history/history.jpg"
-              alt="history section image"
+              alt="Nbygs historie – tømrer- og tagarbejde i København"
               fill
               sizes="(max-width: 786px) 100vw, 50vw"
               className="object-cover"
@@ -68,7 +68,7 @@ export default function HistorySection() {
         >
           <Image
             src="/images/omOsPage/history/history.jpg"
-            alt="history section image"
+            alt="Nbygs historie – tømrer- og tagarbejde i København"
             fill
             sizes="(max-width: 786px) 100vw, 50vw"
             className="object-cover"

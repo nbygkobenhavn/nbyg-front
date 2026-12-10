@@ -17,7 +17,7 @@ export default function Hero() {
       <Image
         src="/images/omOsPage/hero/hero.webp"
         fill
-        alt="blog hero image"
+        alt="Om Nbyg – tømrer- og tagfirma i København"
         sizes="100vw"
         className="object-cover -z-20"
         priority

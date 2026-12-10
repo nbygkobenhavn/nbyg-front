@@ -35,7 +35,7 @@ export default function ContactsBlock() {
             >
                 <Image
                     src="/images/kontaktOsPage/contactsImage.webp"
-                    alt="kontakt os contacts image"
+                    alt="Kontakt Nbyg København"
                     fill
                     sizes="100vw"
                     className="object-cover object-top"

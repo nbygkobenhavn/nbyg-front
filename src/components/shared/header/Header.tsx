@@ -47,7 +47,7 @@ export default function Header({ dynamicPagesList }: HeaderProps) {
                     <Link href="/" className="outline-none button-shadow-white">
                         <Image
                             src="/images/header/logo.jpg"
-                            alt="Logo"
+                            alt="Nbyg København logo"
                             width={48}
                             height={48}
                             sizes="(max-width: 786px) 32px, 48px"

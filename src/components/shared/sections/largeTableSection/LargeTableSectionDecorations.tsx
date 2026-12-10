@@ -24,7 +24,7 @@ export default function LargeTableSectionDecorations({
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className={`w-[350px] h-auto rotate-90`}
         />
       </motion.div>

@@ -17,7 +17,7 @@ export default function Hero() {
       <Image
         src="/images/byggeydelserPage/hero/hero-image.webp"
         fill
-        alt="projekter hero image"
+        alt="Projekter udført af Nbyg i København"
         sizes="100vw"
         className="object-cover -z-20"
         priority

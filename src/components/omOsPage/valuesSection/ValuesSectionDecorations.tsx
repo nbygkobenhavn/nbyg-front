@@ -18,7 +18,7 @@ export default function ValuesSectionDecorations() {
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className={`relative -z-20 w-[337px] lg:w-[280px] h-auto lg:rotate-[-111.83deg]`}
         />
         <div className="hidden lg:block absolute -top-20 left-0 w-[416px] h-[309px] bg-black supports-backdrop-filter:blur-[48px] will-change-transform" />

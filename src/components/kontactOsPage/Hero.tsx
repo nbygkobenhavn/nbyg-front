@@ -17,7 +17,7 @@ export default function Hero() {
             <Image
                 src="/images/kontaktOsPage/heroImage.webp"
                 fill
-                alt="kontakt os hero image"
+                alt="Kontakt Nbyg – få et uforpligtende tilbud"
                 sizes="100vw"
                 className="object-cover -z-20"
                 priority

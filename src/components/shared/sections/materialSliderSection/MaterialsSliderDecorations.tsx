@@ -24,7 +24,7 @@ export default function MaterialsSliderDecorations({
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className="w-[337px] lg:w-[634px] h-auto"
         />
         <div className="hidden lg:block absolute top-[106px] left-[-320px] w-[1134px] h-[504px] rounded-full bg-black supports-backdrop-filter:blur-[53px] will-change-transform" />

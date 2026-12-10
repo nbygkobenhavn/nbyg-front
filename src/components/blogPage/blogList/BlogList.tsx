@@ -41,7 +41,7 @@ export default function BlogList({ blogPosts, hrefBase = "/blog" }: BlogListProp
             src="/images/decorations/ellipsis.svg"
             width="337"
             height="421"
-            alt="ellipsis"
+            alt=""
             className="lg:w-[280px] h-auto lg:rotate-[-121.83deg]"
           />
           <div className="hidden lg:block absolute -top-20 left-0 w-[416px] h-[309px] bg-black supports-backdrop-filter:blur-[48px] will-change-transform" />

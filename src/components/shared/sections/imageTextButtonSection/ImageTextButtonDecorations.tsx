@@ -29,7 +29,7 @@ export default function ImageTextButtonDecorations({
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className={`w-[337px] lg:w-[739px] h-auto  ${imagePosition === "right" ? "lg:rotate-45" : "lg:-rotate-135"}`}
         />
         <div

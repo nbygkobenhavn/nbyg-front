@@ -25,7 +25,7 @@ export default function WhyUs() {
                 >
                     <Image
                         src="/images/decorations/ellipsis.svg"
-                        alt="Background"
+                        alt=""
                         width={600}
                         height={459}
                     />

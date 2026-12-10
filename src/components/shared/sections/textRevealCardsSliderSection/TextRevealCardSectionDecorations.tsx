@@ -25,7 +25,7 @@ export default function TextRevealCardsSectionDecorations({
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className={`w-[360px] lg:w-[739px] h-auto -rotate-10`}
         />
         <div

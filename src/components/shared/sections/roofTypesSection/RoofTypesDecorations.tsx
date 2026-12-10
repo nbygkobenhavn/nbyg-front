@@ -26,7 +26,7 @@ export default function RoofTypesDecorations({
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className={`w-[360px] lg:w-[739px] h-auto -rotate-10 lg:-rotate-130`}
         />
         <div
@@ -49,7 +49,7 @@ export default function RoofTypesDecorations({
           src="/images/decorations/ellipsis.svg"
           width="337"
           height="421"
-          alt="ellipsis"
+          alt=""
           className={`w-[480px] h-auto rotate-50`}
         />
         <div
