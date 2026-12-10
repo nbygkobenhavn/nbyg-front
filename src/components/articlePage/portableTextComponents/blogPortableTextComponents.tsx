@@ -14,6 +14,7 @@ import GallerySlider from "@/components/shared/sections/gallerySection/GallerySl
 import React from "react";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
+import type { BlogImageGrid } from "@/utils/groupBlogImages";
 
 function BlogContentLink({
   value,
@@ -37,9 +38,15 @@ function BlogContentLink({
         href={href}
         target={target}
         rel={rel}
-        className="inline-flex items-center justify-center min-w-[235px] h-12 px-8 mb-8 rounded-full border border-white text-white text-[14px] font-normal leading-[143%] no-underline transition duration-300 active:scale-[98%] xl:hover:bg-white/10"
+        className="not-prose group my-2 inline-flex items-center justify-center gap-3 min-w-[260px] h-14 px-9 rounded-full bg-white text-black text-[15px] font-medium leading-[143%] no-underline button-shadow-white transition duration-300 active:scale-[98%] xl:hover:bg-beige"
       >
-        {children}
+        <span>{children}</span>
+        <span
+          aria-hidden="true"
+          className="transition-transform duration-300 xl:group-hover:translate-x-1"
+        >
+          →
+        </span>
       </Link>
     );
   }
@@ -233,6 +240,37 @@ export const getBlogPortableTextComponents = (
             }`}
           />
         </motion.figure>
+      );
+    },
+    imageGrid: ({ value }: { value: BlogImageGrid }) => {
+      const images = value?.images ?? [];
+      const cols =
+        images.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+      return (
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          exit="exit"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={fadeInAnimation({ scale: 0.95, y: 20, delay: 0.2 })}
+          className={`not-prose my-8 grid grid-cols-1 gap-3 lg:gap-4 ${cols}`}
+        >
+          {images.map((img) => (
+            <figure
+              key={img._key}
+              className="m-0 overflow-hidden rounded-[12px]"
+            >
+              <SanityImage
+                src={urlFor(img).width(1000).height(1000).fit("crop").auto("format").url()}
+                alt={img.alt ?? ""}
+                width={1000}
+                height={1000}
+                sizes="(max-width: 640px) 100vw, 33vw"
+                className="block aspect-square w-full object-cover"
+              />
+            </figure>
+          ))}
+        </motion.div>
       );
     },
     gallerySection: ({

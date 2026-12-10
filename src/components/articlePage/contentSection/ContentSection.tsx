@@ -3,6 +3,7 @@ import { PortableText } from "@portabletext/react";
 import { getBlogPortableTextComponents } from "../portableTextComponents/blogPortableTextComponents";
 import type { BlogHeading } from "@/utils/blogHeadings";
 import { resolveBlogLinkStyles } from "@/utils/resolveBlogLinkStyles";
+import { groupBlogImages } from "@/utils/groupBlogImages";
 
 interface ContentSectionProps {
   article: BlogPost;
@@ -24,7 +25,7 @@ export default function ContentSection({
       <div className="prose prose-lg max-w-none min-w-0 overflow-x-visible [&_img]:max-w-full">
         <PortableText
           value={
-            resolveBlogLinkStyles(article.content) as unknown as Parameters<
+            groupBlogImages(resolveBlogLinkStyles(article.content)) as unknown as Parameters<
               typeof PortableText
             >[0]["value"]
           }
