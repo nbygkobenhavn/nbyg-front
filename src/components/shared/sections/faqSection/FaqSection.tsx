@@ -4,6 +4,7 @@ import FaqList from "./FaqList";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import FaqSectionImages from "./FaqSectionImages";
+import JsonLd from "../../JsonLd";
 
 interface FaqSectionProps extends FaqSectionData {
   uniqueKey?: string;
@@ -11,8 +12,28 @@ interface FaqSectionProps extends FaqSectionData {
 
 const FaqSection = (_props: FaqSectionProps) => {
   const { description, items, uniqueKey } = _props;
+
+  // FAQPage генерується з тих самих питань, що видно на сторінці,
+  // тому розмітка завжди збігається з контентом (вимога Google).
+  const faqItems = (items || []).filter(
+    (item) => item?.question?.trim() && item?.answer?.trim()
+  );
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question.trim(),
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer.trim(),
+      },
+    })),
+  };
+
   return (
     <>
+      {faqItems.length > 0 && <JsonLd data={faqSchema} />}
       <section className="relative flex flex-col gap-10 lg:gap-12 pt-25 lg:pt-[138px] lg:pb-[26px]">
         <FaqSectionImages uniqueKey={uniqueKey} />
         <div>

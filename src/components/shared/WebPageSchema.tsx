@@ -1,5 +1,5 @@
-const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://xn--nbygkbenhavn-zjb.dk";
+import JsonLd from "./JsonLd";
+import { ORGANIZATION_ID, WEBSITE_ID } from "@/utils/schema/constants";
 
 interface WebPageSchemaProps {
   title: string;
@@ -17,29 +17,16 @@ export default function WebPageSchema({
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "@id": url,
     name: title,
     url,
+    inLanguage: "da-DK",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORGANIZATION_ID },
     datePublished,
     dateModified: dateModified ?? datePublished,
-    author: {
-      "@type": "Organization",
-      name: "Nbyg",
-      url: BASE_URL,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Nbyg",
-      logo: {
-        "@type": "ImageObject",
-        url: `${BASE_URL}/images/logo.png`,
-      },
-    },
+    publisher: { "@id": ORGANIZATION_ID },
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
+  return <JsonLd data={schema} />;
 }

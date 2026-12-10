@@ -1,3 +1,6 @@
+import JsonLd from "./JsonLd";
+import { ORGANIZATION_ID } from "@/utils/schema/constants";
+
 interface OfferItem {
   name: string;
   price?: string;
@@ -7,6 +10,8 @@ interface OfferItem {
 interface ServiceSchemaProps {
   /** Назва послуги (динамічно з title сторінки) */
   title: string;
+  /** Канонічний URL сторінки послуги */
+  url?: string;
   /** Регіон обслуговування */
   areaServed?: string;
   /**
@@ -23,6 +28,7 @@ interface ServiceSchemaProps {
  */
 export default function ServiceSchema({
   title,
+  url,
   areaServed = "København",
   offers,
 }: ServiceSchemaProps) {
@@ -30,10 +36,10 @@ export default function ServiceSchema({
     "@context": "https://schema.org",
     "@type": "Service",
     name: title,
-    provider: {
-      "@id": "https://xn--nbygkbenhavn-zjb.dk/#organization",
-    },
-    areaServed,
+    serviceType: title,
+    ...(url && { url }),
+    provider: { "@id": ORGANIZATION_ID },
+    areaServed: { "@type": "City", name: areaServed },
   };
 
   if (offers && offers.length > 0) {
@@ -51,10 +57,5 @@ export default function ServiceSchema({
     };
   }
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
+  return <JsonLd data={schema} />;
 }
