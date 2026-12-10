@@ -15,7 +15,9 @@ import { SchemaJson } from "@/components/shared/SchemaJson";
 import ReviewsSchema from "@/components/shared/ReviewsSchema";
 import { getPageMetadata } from "@/utils/getPageMetadata";
 import { getPageSchemaJson } from "@/utils/getPageSchemaJson";
-import { HOME_PAGE_QUERY } from "@/lib/queries";
+import { HOME_BEFORE_AFTER_QUERY, HOME_PAGE_QUERY } from "@/lib/queries";
+import { fetchSanityData } from "@/utils/fetchSanityData";
+import type { SanityImage } from "@/types/page";
 import { Metadata } from "next";
 import ConstructionServices from "@/components/homePage/constructionServices/ConstructionServices";
 // Блок "Renovering af sommerhus på Bornholm" тимчасово прихований (задача SEO №2)
@@ -28,8 +30,42 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+// Order of the homepage before/after projects (service pages that have real full-size pairs in Sanity)
+const HOME_BEFORE_AFTER_SLUGS = [
+  "renovering-af-badeverelse",
+  "tegltag",
+  "staltage",
+  "eternittag",
+];
+
+type BeforeAfterPair = {
+  _key?: string;
+  beforeImage: SanityImage;
+  afterImage: SanityImage;
+};
+
+async function getHomeBeforeAfter() {
+  try {
+    const rows = await fetchSanityData<
+      { slug: string; item: BeforeAfterPair | null }[]
+    >(HOME_BEFORE_AFTER_QUERY, { slugs: HOME_BEFORE_AFTER_SLUGS });
+    const pairs = HOME_BEFORE_AFTER_SLUGS.map(
+      (slug) => rows?.find((r) => r.slug === slug)?.item
+    ).filter(
+      (p): p is BeforeAfterPair =>
+        Boolean(p?.beforeImage?.asset && p?.afterImage?.asset)
+    );
+    return pairs.length >= 2 ? pairs : BEFORE_AFTER_IMAGES;
+  } catch {
+    return BEFORE_AFTER_IMAGES;
+  }
+}
+
 export default async function Home() {
-  const schemaJson = await getPageSchemaJson(HOME_PAGE_QUERY);
+  const [schemaJson, beforeAfterItems] = await Promise.all([
+    getPageSchemaJson(HOME_PAGE_QUERY),
+    getHomeBeforeAfter(),
+  ]);
 
   return (
     <>
@@ -48,7 +84,7 @@ export default async function Home() {
       <BeforeAfterSection
         _type="beforeAfterSection"
         type="beforeAfterSection"
-        items={BEFORE_AFTER_IMAGES}
+        items={beforeAfterItems}
         uniqueKey="home-before-after"
       />
       <WhyUs />
