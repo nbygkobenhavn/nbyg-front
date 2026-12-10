@@ -12,7 +12,7 @@ interface ArticleSchemaProps {
 }
 
 /**
- * Article для статей блогу. author/publisher — посилання на єдину сутність
+ * BlogPosting для статей блогу. author/publisher — посилання на єдину сутність
  * #organization (назва, логотип і контакти беруться звідти).
  */
 export default function ArticleSchema({

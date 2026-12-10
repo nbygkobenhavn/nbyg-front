@@ -11,6 +11,8 @@ import { getPageMetadata } from "@/utils/getPageMetadata";
 import { BLOG_PAGE_QUERY } from "@/lib/queries";
 import { SchemaJson } from "@/components/shared/SchemaJson";
 import { getPageSchemaJson } from "@/utils/getPageSchemaJson";
+import PageTypeSchema from "@/components/shared/PageTypeSchema";
+import { getCanonicalUrl } from "@/utils/getCanonicalUrl";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
@@ -36,6 +38,17 @@ export default async function BlogPage() {
   return (
     <>
       <SchemaJson schemaJson={schemaJson} />
+      <PageTypeSchema
+        type="CollectionPage"
+        url={getCanonicalUrl("/blog")}
+        name="Blog – Nbyg København"
+        items={(blogPosts || [])
+          .filter((post) => post?.slug && post?.heroTitle)
+          .map((post) => ({
+            name: post.heroTitle,
+            url: getCanonicalUrl(`/blog/${post.slug}`),
+          }))}
+      />
       <Hero />
       <Breadcrumbs crumbs={crumbs} />
       <Suspense fallback={<Loader />}>

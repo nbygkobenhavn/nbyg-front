@@ -12,6 +12,7 @@ import Reviews from "@/components/homePage/reviews/Reviews";
 import Gallery from "@/components/homePage/gallery/Gallery";
 import Container from "@/components/shared/container/Container";
 import { SchemaJson } from "@/components/shared/SchemaJson";
+import ReviewsSchema from "@/components/shared/ReviewsSchema";
 import { getPageMetadata } from "@/utils/getPageMetadata";
 import { getPageSchemaJson } from "@/utils/getPageSchemaJson";
 import { HOME_PAGE_QUERY } from "@/lib/queries";
@@ -33,6 +34,7 @@ export default async function Home() {
   return (
     <>
       <SchemaJson schemaJson={schemaJson} />
+      <ReviewsSchema />
       <Hero />
       <AboutUs />
       <TextRevealCardsSliderSection
