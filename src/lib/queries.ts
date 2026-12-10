@@ -521,3 +521,12 @@ export const BLOG_POST_BY_SLUG_QUERY = `*[
     "schemaJsonUrl": schemaJson.asset->url
   }
 }`;
+/** Homepage "Før og efter": first project of each service page's before/after section (full-size Sanity photos) */
+export const HOME_BEFORE_AFTER_QUERY = `*[_type == "page" && slug.current in $slugs]{
+  "slug": slug.current,
+  "item": coalesce(content, sections)[_type == "beforeAfterSection"][0].items[0]{
+    _key,
+    "beforeImage": beforeImage{..., "alt": alt},
+    "afterImage": afterImage{..., "alt": alt}
+  }
+}`;

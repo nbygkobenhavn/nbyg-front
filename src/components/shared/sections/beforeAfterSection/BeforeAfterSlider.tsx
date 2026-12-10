@@ -17,6 +17,16 @@ interface BeforeAfterSliderProps {
   }>;
 }
 
+// Lightbox shows the whole original photo: drop any crop/hotspot saved for the card
+function uncropped(image: ImageSource): ImageSource {
+  if (typeof image === "object" && image && "asset" in image) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { crop, hotspot, ...rest } = image;
+    return rest as ImageSource;
+  }
+  return image;
+}
+
 export default function BeforeAfterSlider({ slides }: BeforeAfterSliderProps) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -25,8 +35,8 @@ export default function BeforeAfterSlider({ slides }: BeforeAfterSliderProps) {
   const lightboxSlides = useMemo<AppLightboxSlide[]>(() => {
     const out: AppLightboxSlide[] = [];
     slides.forEach((slide, i) => {
-      const [before] = galleryItemsToLightboxImages([{ image: slide.beforeImage }]);
-      const [after] = galleryItemsToLightboxImages([{ image: slide.afterImage }]);
+      const [before] = galleryItemsToLightboxImages([{ image: uncropped(slide.beforeImage) }]);
+      const [after] = galleryItemsToLightboxImages([{ image: uncropped(slide.afterImage) }]);
       const project = `Projekt ${i + 1} af ${slides.length}`;
       if (before) out.push({ ...before, title: `Før · ${project}` });
       if (after) out.push({ ...after, title: `Efter · ${project}` });
