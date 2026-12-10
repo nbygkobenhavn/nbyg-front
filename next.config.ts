@@ -8,6 +8,9 @@ import type { NextConfig } from "next";
  */
 const BLOG_SLUG_REDIRECTS: Record<string, string> = {
   "sadan-vlger-du-et-nyt-tag": "sadan-velger-du-et-nyt-tag",
+  // Злита в хаб «nyt tag» (канібалізація): унікальні розділи й FAQ перенесені
+  // в sadan-velger-du-et-nyt-tag, внутрішні посилання перенаправлені туди.
+  "nyt-tag-komplet-guide-til-valg": "sadan-velger-du-et-nyt-tag",
 };
 
 const nextConfig: NextConfig = {
