@@ -13,7 +13,10 @@ import TextRevealCardsSliderSection from "@/components/shared/sections/textRevea
 import RoofTypesSection from "@/components/shared/sections/roofTypesSection/RoofTypesSection";
 import LargeTableSection from "@/components/shared/sections/largeTableSection/LargeTableSection";
 import Container from "@/components/shared/container/Container";
-import { PAGE_BY_SLUG_QUERY } from "@/lib/queries";
+import { ALL_BLOG_POSTS_QUERY, PAGE_BY_SLUG_QUERY } from "@/lib/queries";
+import type { BlogPostPreview } from "@/types/blogPost";
+import ServiceGuides from "@/components/shared/siloGuides/ServiceGuides";
+import { hasPostsForServicePath } from "@/utils/blogSilo";
 import { fetchSanityData } from "@/utils/fetchSanityData";
 import type { PageSection, SanityPage } from "@/types/page";
 import Loader from "@/components/shared/loader/Loader";
@@ -101,11 +104,29 @@ export default async function SubservicePage({ params }: SubservicePageProps) {
     },
   ];
 
+  const servicePath = `/byggeydelser/${parent?.slug}/${slug}`;
+  const blogPosts = await fetchSanityData<BlogPostPreview[]>(ALL_BLOG_POSTS_QUERY);
+  const guides = (
+    <ServiceGuides
+      key="service-guides"
+      servicePath={servicePath}
+      serviceTitle={title}
+      posts={blogPosts}
+    />
+  );
+  const sections = currentSubservice.sections || [];
+  const faqIndex = sections.findIndex((s) => s._type === "faqSection");
+  const guidesBeforeIndex =
+    hasPostsForServicePath(servicePath, blogPosts) && faqIndex >= 0
+      ? faqIndex
+      : -1;
+
   return (
     <>
       <SchemaJson schemaJson={schemaJson} />
       <ServiceSchema
         title={title}
+        description={currentSubservice.seo?.metaDescription || undefined}
         url={getCanonicalUrl(`/byggeydelser/${parent?.slug}/${slug}`)}
       />
       {currentSubservice._createdAt && (
@@ -114,10 +135,11 @@ export default async function SubservicePage({ params }: SubservicePageProps) {
           url={getCanonicalUrl(`/byggeydelser/${parent?.slug}/${slug}`)}
           datePublished={currentSubservice._createdAt}
           dateModified={currentSubservice._updatedAt}
+          mainEntityId={`${getCanonicalUrl(`/byggeydelser/${parent?.slug}/${slug}`)}#service`}
         />
       )}
       <Suspense fallback={<Loader />}>
-        {currentSubservice.sections?.map((section, index) => {
+        {sections.map((section, index) => {
           const { _type } = section;
 
           const SectionComponent = sectionComponentMap[_type];
@@ -147,8 +169,9 @@ export default async function SubservicePage({ params }: SubservicePageProps) {
             );
           }
 
-          return element;
+          return index === guidesBeforeIndex ? [guides, element] : element;
         })}
+        {guidesBeforeIndex < 0 && guides}
       </Suspense>
     </>
   );

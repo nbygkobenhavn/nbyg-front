@@ -95,5 +95,7 @@ export type BlogPostPreview = {
   heroMobileImage: SanityImage;
   slug: string;
   _createdAt?: string;
+  /** Внутрішні посилання статті на сторінки послуг (для силосів, див. blogSilo.ts) */
+  moneyLinks?: (string | null)[] | null;
 };
 

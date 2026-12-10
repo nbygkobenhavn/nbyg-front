@@ -2,7 +2,7 @@ import JsonLd from "./JsonLd";
 import defaultSchema from "@/data/defaultSchema.json";
 import { ORGANIZATION_ID, SCHEMA_BASE_URL } from "@/utils/schema/constants";
 import { CONTACT_PHONE, EMAIL } from "@/constants/constants";
-import { reviewsData } from "@/components/homePage/reviews/reviewsData";
+import { schemaReviews } from "@/components/homePage/reviews/schemaReviews";
 import type { DynamicPage } from "@/types/dynamicPage";
 
 interface OrganizationSchemaProps {
@@ -15,7 +15,7 @@ interface OrganizationSchemaProps {
  * Базові поля (назва, logo, areaServed, sameAs) беруться з defaultSchema.
  */
 export default function OrganizationSchema({ services }: OrganizationSchemaProps) {
-  const ratings = reviewsData
+  const ratings = schemaReviews
     .map((review) => review.rating)
     .filter((rating): rating is number => typeof rating === "number");
   const ratingValue = ratings.length

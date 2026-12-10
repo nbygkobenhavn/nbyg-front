@@ -5,7 +5,7 @@
       "@type": "WebSite",
       "@id": "https://xn--nbygkbenhavn-zjb.dk/#website",
       "url": "https://xn--nbygkbenhavn-zjb.dk",
-      "name": "Nbyg – Tagfirma i København",
+      "name": "Nbyg København",
       "description": "Professionelt tagfirma i København med speciale i tagrenovering, nyt tag og opbygning af træterrasser. Få et gratis og uforpligtende tilbud fra Nbyg i dag.",
       "publisher": {
         "@id": "https://xn--nbygkbenhavn-zjb.dk/#organization"
@@ -18,16 +18,16 @@
         "RoofingContractor"
       ],
       "@id": "https://xn--nbygkbenhavn-zjb.dk/#organization",
-      "name": "Nbyg – Tagfirma i København",
+      "name": "Nbyg København",
       "url": "https://xn--nbygkbenhavn-zjb.dk",
       "logo": {
         "@type": "ImageObject",
+        "@id": "https://xn--nbygkbenhavn-zjb.dk/#logo",
         "url": "https://xn--nbygkbenhavn-zjb.dk/images/logo.png"
       },
       "image": "https://xn--nbygkbenhavn-zjb.dk/opengraph-image.jpg",
       "telephone": "+45 91 84 28 57",
       "email": "nbygkobenhavn.kunder@gmail.com",
-      "openingHours": "Mo-Fr 08:00-17:00",
       "areaServed": [
         {
           "@type": "City",
@@ -64,7 +64,29 @@
         "@type": "Organization",
         "name": "N-BYG",
         "url": "https://n-byg.dk"
-      }
+      },
+      "alternateName": [
+        "Nbyg – Tagfirma i København",
+        "Nbyg København Tømrerfirma",
+        "Nbyg"
+      ],
+      "legalName": "Nbyg Bornholm ApS",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "priceRange": "$$",
+      "currenciesAccepted": "DKK"
     }
   ]
 }

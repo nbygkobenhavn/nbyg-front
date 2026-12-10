@@ -412,7 +412,8 @@ export const ALL_BLOG_POSTS_QUERY = `*[_type == "blogPost"] | order(_createdAt d
     "alt": alt
   },
   "slug": slug.current,
-  _createdAt
+  _createdAt,
+  "moneyLinks": content[].markDefs[_type in ["link", "internalLink"] && href match "/byggeydelser/*"].href
 }`;
 
 export const BLOG_POST_BY_SLUG_QUERY = `*[
