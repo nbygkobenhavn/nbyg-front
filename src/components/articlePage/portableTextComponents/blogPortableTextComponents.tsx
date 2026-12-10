@@ -23,7 +23,8 @@ function blogContentImageUrl(image: BlogPostContentImage) {
 }
 
 export const getBlogPortableTextComponents = (
-  slug: string
+  slug: string,
+  headingIds: Record<string, string> = {}
 ): Partial<PortableTextComponents> => ({
   block: {
     // Звичайний параграф <p>
@@ -66,6 +67,7 @@ export const getBlogPortableTextComponents = (
         <SectionTitle
           key={key}
           uniqueKey={key}
+          id={value?._key ? headingIds[value._key] : undefined}
           className="not-last:mb-8 not-first:mt-20 text-[24px] lg:text-[32px] font-light leading-[120%]"
         >
           {titleText}

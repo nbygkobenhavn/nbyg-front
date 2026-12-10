@@ -1,25 +1,31 @@
 import JsonLd from "./JsonLd";
+import defaultSchema from "@/data/defaultSchema.json";
 import { ORGANIZATION_ID } from "@/utils/schema/constants";
 
-/**
- * Глобальний AggregateRating для організації (задача SEO №8a).
- *
- * Це вузол-збагачення: він посилається за @id на сутність #organization,
- * визначену в defaultSchema/Sanity, і додає до неї рейтинг. @type має
- * збігатися з типом основної сутності, інакше Google бачить дві різні
- * сутності з одним @id.
- */
-const schema = {
-  "@context": "https://schema.org",
-  "@type": ["GeneralContractor", "RoofingContractor"],
-  "@id": ORGANIZATION_ID,
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5.0",
-    reviewCount: "8",
-    bestRating: "5",
-  },
+type SchemaNode = Record<string, unknown>;
+
+const AGGREGATE_RATING = {
+  "@type": "AggregateRating",
+  ratingValue: "5.0",
+  reviewCount: "8",
+  bestRating: "5",
 };
+
+/**
+ * Глобальні сутності сайту (#website і #organization з рейтингом) на КОЖНІЙ
+ * сторінці. Раніше повний вузол компанії був лише в defaultSchema, яка не
+ * виводилась на сторінках із власним schema-файлом із Sanity, і Article/Service
+ * посилались на #organization, якого на сторінці не було.
+ * Ці типи SchemaJson прибирає з файлів Sanity, щоб не було дублів.
+ */
+const graph = ((defaultSchema as SchemaNode)["@graph"] as SchemaNode[]).map(
+  (node) =>
+    node["@id"] === ORGANIZATION_ID
+      ? { ...node, aggregateRating: AGGREGATE_RATING }
+      : node
+);
+
+const schema = { "@context": "https://schema.org", "@graph": graph };
 
 export default function OrganizationRatingSchema() {
   return <JsonLd data={schema} />;

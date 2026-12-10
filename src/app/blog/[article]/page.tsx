@@ -17,6 +17,8 @@ import { SchemaJson } from "@/components/shared/SchemaJson";
 import ArticleSchema from "@/components/shared/ArticleSchema";
 import { getDynamicPageSchemaJson } from "@/utils/getDynamicPageSchemaJson";
 import { getCanonicalUrl } from "@/utils/getCanonicalUrl";
+import TableOfContents from "@/components/articlePage/tableOfContents/TableOfContents";
+import { getBlogH2Headings } from "@/utils/blogHeadings";
 
 interface ArticlePageProps {
   params: Promise<{ article: string }>;
@@ -54,6 +56,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   }
 
   const { heroTitle, slug } = currentArticle;
+  const headings = getBlogH2Headings(currentArticle.content);
 
   const schemaJson = await getDynamicPageSchemaJson(BLOG_POST_BY_SLUG_QUERY, {
     slug: article,
@@ -73,7 +76,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <>
-      <SchemaJson schemaJson={schemaJson} />
+      <SchemaJson
+        schemaJson={schemaJson}
+        extraGeneratedTypes={["Article", "BlogPosting"]}
+      />
       {currentArticle._createdAt && (
         <ArticleSchema
           headline={heroTitle}
@@ -88,8 +94,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <Breadcrumbs crumbs={crumbs} />
         <Container className="lg:flex gap-8">
           <div className="min-w-0 flex-1">
+            <TableOfContents headings={headings} />
             {currentArticle.content && (
-              <ContentSection article={currentArticle} />
+              <ContentSection article={currentArticle} headings={headings} />
             )}
             {currentArticle.faq && (
               <FaqSection
