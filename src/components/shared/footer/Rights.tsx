@@ -1,21 +1,15 @@
-import {
-    ADDRESS,
-    ADDRESS_URL,
-    CONTACT_PHONE,
-    CVR,
-    EMAIL,
-    WEB_BOND_URL,
-} from "@/constants/constants";
-import { contactsPhoneRegex } from "@/regex/regex";
+import { WEB_BOND_URL } from "@/constants/constants";
+import Link from "next/link";
 import Image from "next/image";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
-const itemClass =
-    "text-[12px] lg:text-[13px] leading-[150%] uppercase tracking-[0.04em] text-white/80";
-const linkClass = `${itemClass} transition-colors duration-300 xl:hover:text-white`;
+const LEGAL_LINKS = [
+    { href: "/privatlivspolitik", label: "Privatlivspolitik" },
+    { href: "/cookiepolitik", label: "Cookiepolitik" },
+];
 
-/** Bottom bar: all company details in one block + copyright + credit. */
+/** Bottom bar: copyright, legal pages and the WebBond credit. */
 export default function Rights() {
     const currentYear = new Date().getFullYear();
 
@@ -25,42 +19,24 @@ export default function Rights() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
-            className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 w-full pt-8 border-t border-white/10"
+            className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 w-full pt-8 border-t border-white/10"
         >
-            <div className="flex flex-col gap-2">
-                <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                    <li className={`${itemClass} text-white font-medium`}>
-                        Nbyg Bornholm A<span className="lowercase">p</span>S
-                    </li>
-                    <li>
-                        <a href={`tel:${CONTACT_PHONE}`} className={linkClass}>
-                            {CONTACT_PHONE.replace(
-                                contactsPhoneRegex,
-                                "+45 $1 $2 $3 $4"
-                            )}
-                        </a>
-                    </li>
-                    <li>
-                        <a href={`mailto:${EMAIL}`} className={linkClass}>
-                            {EMAIL}
-                        </a>
-                    </li>
-                    <li className={itemClass}>CVR: {CVR}</li>
-                    <li>
-                        <a
-                            href={ADDRESS_URL}
-                            target="_blank"
-                            rel="noopener noreferrer nofollow"
-                            className={linkClass}
-                        >
-                            {ADDRESS}
-                        </a>
-                    </li>
-                </ul>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
                 <p className="text-[12px] leading-[150%] text-white/50">
-                    © {currentYear} Nbyg Bornholm ApS. Alle rettigheder
-                    forbeholdes.
+                    © {currentYear} Nbyg Bornholm ApS
                 </p>
+                <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                    {LEGAL_LINKS.map((link) => (
+                        <li key={link.href}>
+                            <Link
+                                href={link.href}
+                                className="text-[12px] leading-[150%] text-white/70 underline-offset-4 transition-colors duration-300 xl:hover:text-white xl:hover:underline"
+                            >
+                                {link.label}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
             </div>
 
             <a
