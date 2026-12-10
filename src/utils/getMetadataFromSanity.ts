@@ -66,6 +66,9 @@ export function getMetadataFromSanity({
     title: metaTitle,
     description: metaDescription,
     keywords,
+    authors: [{ name: "Nbyg København", url: SITE_URL || undefined }],
+    creator: "Nbyg København",
+    publisher: "Nbyg København",
     alternates: {
       canonical: canonicalUrl,
       languages: {
@@ -86,7 +89,7 @@ export function getMetadataFromSanity({
       ],
       type: "website",
       locale: "da_DK",
-      siteName: "Nbyg",
+      siteName: "Nbyg København",
       url: canonicalUrl,
     },
     twitter: {

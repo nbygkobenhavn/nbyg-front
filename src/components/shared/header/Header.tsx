@@ -50,6 +50,7 @@ export default function Header({ dynamicPagesList }: HeaderProps) {
                             width={48}
                             height={48}
                             sizes="(max-width: 786px) 32px, 48px"
+                            loading="eager"
                             className="w-12 h-12 lg:w-18 lg:h-18 rounded-full"
                         />
                     </Link>
