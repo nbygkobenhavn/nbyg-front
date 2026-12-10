@@ -73,13 +73,11 @@ export default function FooterNav({ dynamicPagesList }: FooterNavProps) {
     const columns = buildColumns(dynamicPagesList ?? []);
 
     return (
-        <nav
-            aria-label="Footer"
-            className="w-full grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10 py-10 lg:py-12.5 mb-10 lg:mb-12.5 border-y border-white/10"
-        >
+        <>
             {columns.map((column, columnIndex) => (
-                <motion.div
+                <motion.nav
                     key={column.title}
+                    aria-label={column.title}
                     variants={fadeInAnimation({
                         delay: 0.2 + columnIndex * 0.1,
                         y: 20,
@@ -88,7 +86,7 @@ export default function FooterNav({ dynamicPagesList }: FooterNavProps) {
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.1 }}
                     className={
-                        columnIndex === 0 ? "col-span-2 md:col-span-1" : ""
+                        columnIndex === 0 ? "col-span-2 sm:col-span-1" : ""
                     }
                 >
                     <p className="font-find-sans-pro text-[14px] lg:text-[16px] uppercase text-beige mb-5">
@@ -106,8 +104,8 @@ export default function FooterNav({ dynamicPagesList }: FooterNavProps) {
                             </li>
                         ))}
                     </ul>
-                </motion.div>
+                </motion.nav>
             ))}
-        </nav>
+        </>
     );
 }

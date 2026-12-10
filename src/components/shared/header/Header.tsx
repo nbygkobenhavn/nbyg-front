@@ -37,7 +37,7 @@ export default function Header({ dynamicPagesList }: HeaderProps) {
                 <div
                     className={clsx(
                         "absolute inset-y-0 left-1/2 -translate-x-1/2 -z-10 rounded-full transition duration-300 ease-in-out",
-                        "w-[calc(100%-0.5rem)] sm:max-w-[calc(640px-0.5rem)] md:max-w-[calc(768px-0.5rem)] lg:max-w-[calc(1024px-4rem)] xl:max-w-[calc(1440px-4rem)] 2xl:max-w-[calc(1600px-4rem)]",
+                        "w-[calc(100%-0.5rem)] sm:w-[calc(100%-1rem)] lg:w-[calc(100%-2rem)] xl:w-[calc(100%-5rem)] 2xl:w-[calc(100%-7rem)] max-w-[calc(1920px-7rem)]",
                         (isScrolled || isBurgerMenuOpened) &&
                             "bg-white/6 shadow-[0px_4px_12px_0px_#FFFFFF1F_inset] backdrop-blur-[38px]"
                     )}
