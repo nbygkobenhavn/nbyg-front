@@ -1,3 +1,15 @@
+/**
+ * Opacity for the "hidden" (pre-reveal) state.
+ * Server HTML gets `var(--reveal-hidden-*, 1)`: without JS (crawlers, AI bots, readers)
+ * the content is fully visible. An inline script in <head> adds `html.js`, which sets the
+ * variables to 0 / 0.01, so in the browser the reveal animation works as before.
+ */
+export const revealHidden = (opacity: number): number | string => {
+  if (opacity === 0) return "var(--reveal-hidden-0, 1)";
+  if (opacity === 0.01) return "var(--reveal-hidden-001, 1)";
+  return opacity;
+};
+
 export const fadeInAnimation = ({
   x = 0,
   y = 0,
@@ -8,7 +20,7 @@ export const fadeInAnimation = ({
   exitslide = false,
 }) => ({
   hidden: {
-    opacity: opacity,
+    opacity: revealHidden(opacity),
     transform: `translate3d(${x}px, ${y}px, 0) scale3d(${scale}, ${scale}, 1)`,
     willChange: "opacity, transform",
   },
@@ -35,7 +47,7 @@ export const fadeInAnimationSafe = ({
   x = 0,
 }) => ({
   hidden: {
-      opacity: opacity,
+      opacity: revealHidden(opacity),
       scale: scale,
       translateY: y,
       translateX: x,
@@ -57,7 +69,7 @@ export const fadeInAnimationSafe = ({
 });
 
 export const headerVariants = {
-  hidden: { opacity: 0.01 },
+  hidden: { opacity: revealHidden(0.01) },
   visible: {
     opacity: 1,
     transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] as const },
@@ -100,7 +112,7 @@ export const listVariants = ({
   staggerChildren = 0.3,
   delayChildren = 0,
 } = {}) => ({
-  hidden: { opacity: 0 },
+  hidden: { opacity: revealHidden(0) },
   visible: {
     opacity: 1,
     transition: {
@@ -111,7 +123,7 @@ export const listVariants = ({
 });
 
 export const listItemVariantsLeft = {
-  hidden: { opacity: 0, x: 20, scale: 0.95 },
+  hidden: { opacity: revealHidden(0), x: 20, scale: 0.95 },
   visible: {
     opacity: 1,
     x: 0,

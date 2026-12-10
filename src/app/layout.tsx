@@ -50,8 +50,14 @@ export default async function RootLayout({
   );
 
   return (
-    <html lang="da" className="scroll-smooth">
+    <html lang="da" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        {/* Must run before first paint: enables the reveal-animation start state (see revealHidden) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <GoogleTagManager gtmId={GTM_ID} />
         <Script
           id="cookieyes"

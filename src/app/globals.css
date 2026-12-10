@@ -656,3 +656,9 @@
     background: rgba(255, 255, 255, 0.5);
   }
 }
+
+/* Reveal animations: start hidden only when JS runs (see revealHidden in animationVariants.ts) */
+html.js {
+  --reveal-hidden-0: 0;
+  --reveal-hidden-001: 0.01;
+}

@@ -1,4 +1,5 @@
 "use client";
+import { revealHidden } from "@/utils/animationVariants";
 import { SwiperSlide } from "swiper/react";
 import SwiperWrapper from "../../swiper/SwiperWrapper";
 import { SanityImage } from "@/components/shared/SanityImage";
@@ -54,7 +55,7 @@ export default function GallerySlider({
   };
 
   const galleryReveal = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: revealHidden(0) },
     visible: {
       opacity: 1,
       transition: {
