@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
@@ -48,6 +48,8 @@ function getSpeechRecognition(): SpeechRecognitionCtor | null {
     return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
+const noopSubscribe = () => () => {};
+
 const GROUP_ORDER: SearchGroup[] = ["Byggeydelser", "Områder", "Sider", "Blog", "Projekter"];
 const MAX_PER_GROUP = 6;
 
@@ -80,8 +82,12 @@ export default function SiteSearch({ dynamicPagesList, className }: SiteSearchPr
     const [query, setQuery] = useState("");
     const [remote, setRemote] = useState<SearchItem[]>([]);
     const [listening, setListening] = useState(false);
-    // Only read inside the dialog, which never renders on the server.
-    const [voiceSupported] = useState(() => Boolean(getSpeechRecognition()));
+    // false on the server and during hydration, real value after.
+    const voiceSupported = useSyncExternalStore(
+        noopSubscribe,
+        () => Boolean(getSpeechRecognition()),
+        () => false
+    );
     const [voiceError, setVoiceError] = useState<string | null>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
@@ -146,7 +152,8 @@ export default function SiteSearch({ dynamicPagesList, className }: SiteSearchPr
     }, [openSearch, close]);
 
     useEffect(() => {
-        if (open) setTimeout(() => inputRef.current?.focus(), 50);
+        // Don't pop up the phone keyboard while the microphone is listening.
+        if (open && !recognitionRef.current) setTimeout(() => inputRef.current?.focus(), 50);
     }, [open]);
 
     const startListening = () => {
@@ -189,14 +196,19 @@ export default function SiteSearch({ dynamicPagesList, className }: SiteSearchPr
         <>
             <button
                 type="button"
-                onClick={openSearch}
-                aria-label="Søg på siden"
+                onClick={() => {
+                    openSearch();
+                    // Start listening right away (needs this click as the user gesture).
+                    if (voiceSupported && !listening) startListening();
+                }}
+                aria-label={voiceSupported ? "Søg med stemmen" : "Søg på siden"}
+                title="Stemmesøgning"
                 className={twMerge(
                     "flex items-center justify-center size-8 lg:size-12 rounded-full border border-white/70 text-white transition-colors duration-300 hover:border-beige hover:text-beige cursor-pointer",
                     className
                 )}
             >
-                <SearchIcon className="size-4 lg:size-5" />
+                <MicIcon className="size-4 lg:size-5" />
             </button>
 
             <AnimatePresence>

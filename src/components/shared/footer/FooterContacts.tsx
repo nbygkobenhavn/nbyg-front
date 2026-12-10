@@ -15,7 +15,7 @@ const valueLinkClass =
 /** Company details as a tidy list: clickable phone, e-mail and address. */
 export default function FooterContacts() {
     return (
-        <address className="not-italic grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-8 gap-y-5">
+        <address className="not-italic grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-4 w-full">
             <div>
                 <span className={labelClass}>Telefon</span>
                 <a href={`tel:${CONTACT_PHONE}`} className={valueLinkClass}>
@@ -25,7 +25,7 @@ export default function FooterContacts() {
                     )}
                 </a>
             </div>
-            <div>
+            <div className="col-span-2 lg:col-span-1">
                 <span className={labelClass}>E-mail</span>
                 <a
                     href={`mailto:${EMAIL}`}
@@ -34,7 +34,7 @@ export default function FooterContacts() {
                     {EMAIL}
                 </a>
             </div>
-            <div>
+            <div className="col-span-2 lg:col-span-1">
                 <span className={labelClass}>Adresse</span>
                 <a
                     href={ADDRESS_URL}
@@ -45,7 +45,7 @@ export default function FooterContacts() {
                     {ADDRESS}
                 </a>
             </div>
-            <div>
+            <div className="row-start-1 col-start-2 lg:row-auto lg:col-auto">
                 <span className={labelClass}>CVR</span>
                 <span className="text-[14px] lg:text-[15px] leading-[140%] text-white">
                     {CVR}
