@@ -1,6 +1,4 @@
-import Link from "next/link";
-import * as motion from "motion/react-client";
-import { fadeInAnimation } from "@/utils/animationVariants";
+import FooterNavColumn from "./FooterNavColumn";
 import type { DynamicPage } from "@/types/dynamicPage";
 
 const REGIONS_SLUG = "regioner";
@@ -73,39 +71,14 @@ export default function FooterNav({ dynamicPagesList }: FooterNavProps) {
     const columns = buildColumns(dynamicPagesList ?? []);
 
     return (
-        <>
-            {columns.map((column, columnIndex) => (
-                <motion.nav
+        <div className="col-span-2 lg:col-span-1 grid grid-cols-2 lg:grid-cols-3 gap-x-6 lg:gap-y-10 border-t border-white/10 lg:border-0">
+            {columns.map((column) => (
+                <FooterNavColumn
                     key={column.title}
-                    aria-label={column.title}
-                    variants={fadeInAnimation({
-                        delay: 0.2 + columnIndex * 0.1,
-                        y: 20,
-                    })}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.1 }}
-                    className={
-                        columnIndex === 0 ? "col-span-2 sm:col-span-1" : ""
-                    }
-                >
-                    <p className="font-find-sans-pro text-[14px] lg:text-[16px] uppercase text-beige mb-5">
-                        {column.title}
-                    </p>
-                    <ul className="flex flex-col gap-3">
-                        {column.links.map((link) => (
-                            <li key={link.href}>
-                                <Link
-                                    href={link.href}
-                                    className="text-[13px] lg:text-[14px] leading-[140%] text-white/80 transition-colors duration-300 hover:text-beige"
-                                >
-                                    {link.label}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </motion.nav>
+                    title={column.title}
+                    links={column.links}
+                />
             ))}
-        </>
+        </div>
     );
 }

@@ -16,7 +16,7 @@ export default function Footer({ dynamicPagesList }: FooterProps) {
     return (
         <footer className="pt-15 lg:pt-[120px]">
             <Container>
-                <div className="grid grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-x-6 gap-y-10 pb-10 lg:pb-14">
+                <div className="grid grid-cols-2 lg:grid-cols-[1.3fr_3fr] gap-x-6 gap-y-8 lg:gap-y-10 pb-0 lg:pb-14">
                     <motion.div
                         variants={fadeInAnimation({ delay: 0.1, y: 20 })}
                         initial="hidden"

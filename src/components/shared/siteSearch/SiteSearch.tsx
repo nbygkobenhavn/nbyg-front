@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
@@ -48,6 +48,8 @@ function getSpeechRecognition(): SpeechRecognitionCtor | null {
     return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
+const noopSubscribe = () => () => {};
+
 const GROUP_ORDER: SearchGroup[] = ["Byggeydelser", "Områder", "Sider", "Blog", "Projekter"];
 const MAX_PER_GROUP = 6;
 
@@ -80,8 +82,12 @@ export default function SiteSearch({ dynamicPagesList, className }: SiteSearchPr
     const [query, setQuery] = useState("");
     const [remote, setRemote] = useState<SearchItem[]>([]);
     const [listening, setListening] = useState(false);
-    // Only read inside the dialog, which never renders on the server.
-    const [voiceSupported] = useState(() => Boolean(getSpeechRecognition()));
+    // false on the server and during hydration, real value after.
+    const voiceSupported = useSyncExternalStore(
+        noopSubscribe,
+        () => Boolean(getSpeechRecognition()),
+        () => false
+    );
     const [voiceError, setVoiceError] = useState<string | null>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const recognitionRef = useRef<SpeechRecognitionLike | null>(null);

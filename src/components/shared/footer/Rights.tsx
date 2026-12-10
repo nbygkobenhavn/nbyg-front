@@ -19,7 +19,7 @@ export default function Rights() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
-            className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 w-full pt-8 border-t border-white/10"
+            className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 w-full pt-8 lg:border-t lg:border-white/10"
         >
             <div className="flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
                 <p className="text-[12px] leading-[150%] text-white/50">
