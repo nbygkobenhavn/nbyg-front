@@ -52,7 +52,7 @@ export default function Rights() {
             <a
                 href={WEB_BOND_URL}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 aria-label="Created by WebBond Agency"
                 className="group flex items-center gap-3 shrink-0"
             >

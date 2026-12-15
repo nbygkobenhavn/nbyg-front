@@ -10,7 +10,7 @@ export const EMAIL = "nbygkobenhavn.kunder@gmail.com";
 
 export const CVR = "38879723";
 
-export const WEB_BOND_URL = "https://www.instagram.com/bondarenko_christina/";
+export const WEB_BOND_URL = "https://www.webbond.dk";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/nbyg_bornholm/";
 export const FACEBOOK_URL =
